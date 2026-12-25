@@ -15,14 +15,14 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
   <div class="layer" data-zoom="0.12" aria-hidden="true">
     {[{ top: 12, t: 90, d: -20, s: 1 }, { top: 26, t: 130, d: -90, s: 0.7 }, { top: 7, t: 160, d: -130, s: 0.55 }].map((c) => (
       <svg class="cloud" viewBox="0 0 200 60" style={`top:${c.top}%;width:${c.s * 280}px;animation-duration:${c.t}s;animation-delay:${c.d}s`}>
-        <path d="M20 55a20 20 0 0 1 8-38 34 34 0 0 1 62-6 28 28 0 0 1 48 10 24 24 0 0 1 42 34z" fill="#fff4dc" opacity="0.75" />
+        <path d="M30 55C5 55 5 28 32 29C34 10 62 4 76 20C90 0 130 4 136 26C156 14 180 26 174 38C196 40 194 55 172 55z" fill="#fff4dc" opacity="0.75" />
       </svg>
     ))}
   </div>
 
   <div class="layer" data-zoom="0.2" aria-hidden="true">
     <div class="layer" data-mouse="10">
-      <svg class="ground mountains" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice">
+      <svg class="ground mountains" viewBox="0 0 1440 500" preserveAspectRatio="none">
         <path d="M-20 500V330L200 140l130 130 190-210 190 230 120-100 160 150 200-240 270 250v150z" fill="#4a6f8a" />
         <path d="M520 60l-60 66 36-10 26 22 24-30 40 28zM1190 100l-62 74 40-14 24 26 22-26 32 20z" fill="#eaf3f1" />
       </svg>
@@ -34,7 +34,7 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
       <div class="island float">
         <svg viewBox="0 0 120 110"><path d="M10 40h100L78 72 62 108 48 76z" fill="#5a4a3a" /><ellipse cx="60" cy="40" rx="52" ry="13" fill="#6fae6a" /><path d="M58 38V12l18 8-18 8" fill="#d7414e" stroke="#3b2411" stroke-width="3" /></svg>
       </div>
-      <svg class="ground hills" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+      <svg class="ground hills" viewBox="0 0 1440 340" preserveAspectRatio="none">
         <path d="M0 340V170c180-90 340 10 520 20s300-120 500-80 290 70 420 10v220z" fill="#2f6b4a" />
       </svg>
     </div>
@@ -42,7 +42,7 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
 
   <div class="layer" data-zoom="0.9" aria-hidden="true">
     <div class="layer" data-mouse="30">
-      <svg class="ground front" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+      <svg class="ground front" viewBox="0 0 1440 220" preserveAspectRatio="none">
         <path d="M0 220V70c130-20 230 90 420 100s260-30 420-20 300 40 600-110v180z" fill="#12352a" />
         <g fill="#12352a">
           <path d="M70 110l40-90 40 90zM130 130l35-75 35 75zM1290 90l40-88 40 88zM1360 80l35-70 35 70z" />
@@ -76,11 +76,12 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
   }
   .cloud { position: absolute; left: 0; height: auto; animation: drift linear infinite; }
   .layer svg.cloud { width: auto; }
-  .ground { bottom: -40px; left: -3%; width: 106%; }
+  /* Mínimo de ancho para que en móvil las cumbres no salgan afiladas. */
+  .ground { bottom: -40px; left: 50%; translate: -50% 0; width: max(106%, 56rem); }
   .mountains { height: 62%; }
   .hills { height: 40%; }
   .front { height: 27%; }
-  .island { position: absolute; right: 5%; top: 10%; width: clamp(80px, 11vw, 160px); }
+  .island { position: absolute; right: 8%; top: 8%; width: clamp(80px, 11vw, 160px); }
   .island svg { position: static; }
 
   .content { position: relative; z-index: 2; width: min(60rem, 100% - 2rem); padding-block: 5rem 8rem; text-align: center; }

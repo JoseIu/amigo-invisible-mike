@@ -60,4 +60,4 @@ Las seis escenas, el parallax, el cursor y las interacciones están hechos. Comp
 
 `npm audit` avisa de fallos en dependencias de `svgo` (compilación, solo procesa archivos propios). No usar `npm audit fix --force`: baja Astro a la versión 5.
 
-No es todavía un repositorio git.
+Repositorio git local (rama `main`, sin remoto). Las capas de paisaje de la portada usan `preserveAspectRatio="none"`: con `slice` las cumbres se cortan en pantallas anchas.

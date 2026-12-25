@@ -12,18 +12,18 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
   <div class="layer" aria-hidden="true">
     <div class="layer" data-speed="-0.25">
       <svg class="castle" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 520V360l180-120 150 110 180-170 160 180 150-60 170 90 200-190 250 220v100z" fill="#5b7894" />
+        <path d="M0 520V360l180-120 150 110 180-170 160 180 150-60 170 90 200-190 250 220V900H0z" fill="#5b7894" />
         <g fill="#3f5674">
           <path d="M960 330v-90h18v-50l22-44 22 44v30h22v-80l30-60 30 60v80h22v-30l22-44 22 44v50h18v90z" />
-          <path d="M930 330h300l30 60H900z" />
+          <path d="M930 330h300l120 570H810z" />
         </g>
         <g fill="#ffe08a"><path d="M996 214h8v16h-8zM1070 170h9v20h-9zM1140 214h8v16h-8zM1040 270h10v20h-10zM1100 270h10v20h-10z" /></g>
       </svg>
     </div>
     <div class="layer" data-speed="0.15">
       <svg class="meadow" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 360V160c220-100 420 40 640 20s420-140 800-20v200z" fill="#3d7d4f" />
-        <path d="M0 360V250c260-60 500 70 760 40s460-90 680-20v90z" fill="#24573d" />
+        <path d="M0 360V160c220-100 420 40 640 20s420-140 800-20V1800H0z" fill="#3d7d4f" />
+        <path d="M0 360V250c260-60 500 70 760 40s460-90 680-20V1800H0z" fill="#24573d" />
         <g fill="#8d9a8c">
           <path d="M90 270v-110h24v18h14v-30h26v122zM200 272v-60l26-8v68zM1270 280v-130q35-40 70 0v130h-20v-118q-15-18-30 0v118z" />
         </g>
@@ -97,8 +97,8 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
 
 <style>
   :global(.hyrule) { padding-block: var(--space-section); background: linear-gradient(180deg, #10263a 0, #2b5a86 22%, #8fb8bd 48%, #e8c988 66%, #24573d 67%, #183d33); }
-  .castle { top: 8%; height: 45%; }
-  .meadow { top: 38%; height: 34%; }
+  .castle { top: 8%; height: 45%; overflow: visible; }
+  .meadow { top: 38%; height: 34%; overflow: visible; }
   .wrap { position: relative; }
   .stage { display: grid; gap: 2rem; align-items: center; justify-items: center; }
   .relic-sword { position: relative; width: min(18rem, 70%); order: -1; margin-top: 3.5rem; }

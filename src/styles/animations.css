@@ -1,5 +1,5 @@
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
-@keyframes drift { from { translate: -12vw 0; } to { translate: 112vw 0; } }
+@keyframes drift { from { translate: -100% 0; } to { translate: 100vw 0; } }
 @keyframes mote {
   0% { translate: 0 0; opacity: 0; }
   20%, 70% { opacity: 0.9; }

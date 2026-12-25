@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+html:not(.lenis) { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed; top: 0.5rem; left: 0.5rem; z-index: 100;
+  padding: 0.5rem 1rem; border-radius: 8px;
+  background: var(--gold); color: var(--ink);
+  translate: 0 -200%;
+}
+.skip-link:focus { translate: 0 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 3rem; padding: 0.7rem 1.6rem;
+  border: 2px solid var(--gold); border-radius: 999px;
+  background: linear-gradient(180deg, #2f6b4a, #183d33);
+  box-shadow: inset 0 0 0 3px rgb(247 223 149 / 0.18), var(--shadow);
+  color: var(--cream);
+  font-family: var(--font-title); font-weight: 700; text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.btn:hover, .btn:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: inset 0 0 0 3px rgb(247 223 149 / 0.35), 0 0 32px rgb(242 201 76 / 0.55);
+}
+
+/* Superficie de pergamino reutilizable */
+.parchment {
+  color: var(--ink);
+  background: url("/textures/paper.svg"), radial-gradient(circle at 30% 20%, #f8efd2, var(--parchment) 70%, #cfb97f);
+  border: 1px solid #a88d4f;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 5px rgb(168 141 79 / 0.18), var(--shadow);
+}
+
+.tag {
+  display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px;
+  background: var(--forest); color: var(--gold-soft);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.tag--example { background: #7a2e2e; color: #fff1d6; }
+
+/* Tooltips */
+[data-tooltip] { position: relative; }
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute; left: 50%; bottom: calc(100% + 10px);
+  translate: -50% 6px;
+  width: max-content; max-width: 14rem;
+  padding: 0.35rem 0.7rem; border: 1px solid var(--gold); border-radius: 8px;
+  background: var(--night); color: var(--cream);
+  font: 600 0.8rem/1.35 var(--font-body); text-align: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.2s, translate 0.2s, visibility 0.2s;
+  z-index: 20;
+}
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after { opacity: 1; visibility: visible; translate: -50% 0; }
+
+/* Diálogos */
+dialog {
+  width: min(34rem, 100% - 2rem); max-height: min(85vh, 85dvh);
+  padding: clamp(1.2rem, 4vw, 2rem);
+  overflow: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(5 10 22 / 0.78); backdrop-filter: blur(4px); }
+dialog[open] { animation: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.dialog-close {
+  float: right; width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.5rem 0.5rem 0.5rem;
+  border: 2px solid var(--forest); border-radius: 50%;
+  background: transparent; font-size: 1.4rem; line-height: 1;
+}
+
+/* Inclinación 3D de tarjetas (variables puestas por interactions.ts) */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, box-shadow 0.3s;
+}

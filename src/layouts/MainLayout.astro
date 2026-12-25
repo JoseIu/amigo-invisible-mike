@@ -1,0 +1,32 @@
+---
+import "@fontsource/cinzel/700.css";
+import "@fontsource/cinzel/900.css";
+import "@fontsource/nunito/400.css";
+import "@fontsource/nunito/700.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/animations.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Es un regalo personal: que no salga en buscadores. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b1730" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

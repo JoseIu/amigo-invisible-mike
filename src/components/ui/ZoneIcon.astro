@@ -1,0 +1,23 @@
+---
+import type { Zone } from "../../data/interests";
+interface Props {
+  name: Zone["icon"];
+}
+const { name } = Astro.props;
+const paths: Record<Zone["icon"], string> = {
+  crest: "M24 2l5 17 17 5-17 5-5 17-5-17-17-5 17-5z",
+  gamepad: "M13 14h22c8 0 11 8 11 17s-7 9-11 2H13c-4 7-11 7-11-2s3-17 11-17zm1 6v4h-4v4h4v4h4v-4h4v-4h-4v-4zm19 2a3 3 0 1 0 .1 0zm6 6a3 3 0 1 0 .1 0z",
+  scroll: "M10 6h28a6 6 0 0 1 6 6h-6v30H12a6 6 0 0 1-6-6h6V12a6 6 0 0 0-2-6zm8 10v3h14v-3zm0 8v3h14v-3zm0 8v3h9v-3z",
+  reel: "M4 16h40v28H4zm0-2 36-12 3 8-36 12zM19 23v14l12-7z",
+  note: "M18 6l24-4v30a7 6 0 1 1-4-5V12l-16 3v23a7 6 0 1 1-4-5z",
+  mask: "M4 10q20-10 40 0 0 28-20 36Q4 38 4 10zm8 10q5 7 11 1-5-5-11-1zm24 0q-6-4-11 1 6 6 11-1zM16 32q8 8 16 0z",
+  compass: "M24 2a22 22 0 1 0 .1 0zm0 6a16 16 0 1 1-.1 0zm9 7-13 6-5 12 13-6z",
+  potion: "M18 4h12v4h-2v8c8 3 12 9 12 16 0 8-6 13-16 13S8 40 8 32c0-7 4-13 12-16V8h-2zM13 31c6-3 14 3 22 0-1 12-21 13-22 0z",
+  tower: "M10 4h6v6h5V4h6v6h5V4h6v14l-4 4v24H14V22l-4-4zm11 27v15h6V31q-3-5-6 0z",
+  star: "M24 3l6 14 15 1-12 10 4 16-13-9-13 9 4-16L3 18l15-1z",
+};
+---
+
+<svg class="zone-icon" viewBox="0 0 48 48" aria-hidden="true">
+  <path d={paths[name]} fill="#fdf3d0" stroke="#3b2a10" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"></path>
+</svg>

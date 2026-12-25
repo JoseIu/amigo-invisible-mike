@@ -1,0 +1,30 @@
+---
+import { interests } from "../../data/interests";
+import ParallaxScene from "../effects/ParallaxScene.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import InterestCard from "../ui/InterestCard.astro";
+import HiddenRupee from "../ui/HiddenRupee.astro";
+---
+
+<ParallaxScene id="inventario" labelledby="collage-title" class="collage-scene">
+  <div class="layer" aria-hidden="true">
+    <div class="layer" data-x="18"><span class="giant" style="top:6%;left:-6%">✦ ◆ ✧</span></div>
+    <div class="layer" data-x="-22"><span class="giant" style="bottom:4%;right:-8%">✧ ❖ ✦</span></div>
+  </div>
+  <div class="wrap">
+    <SectionHeading id="collage-title" eyebrow="La mochila" title="Inventario de cosas favoritas" text="Tesoros reunidos por el camino. Todavía quedan huecos por llenar." />
+    <ul class="collage">
+      {interests.map((interest) => <InterestCard interest={interest} />)}
+    </ul>
+  </div>
+  <HiddenRupee style="left:2%;bottom:2%" color="#c98bd6" />
+</ParallaxScene>
+
+<style>
+  :global(.collage-scene) { padding-block: var(--space-section); background: radial-gradient(ellipse at 50% 0, #2f5c46, transparent 60%), linear-gradient(180deg, #183d33, #122b33 60%, #1a2147); }
+  .giant { position: absolute; font-size: clamp(5rem, 16vw, 15rem); white-space: nowrap; color: rgb(247 223 149 / 0.08); }
+  .wrap { position: relative; }
+  .collage { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 9.5rem; grid-auto-flow: dense; gap: 1.4rem; }
+  @media (max-width: 900px) { .collage { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .collage { grid-template-columns: 1fr; grid-auto-rows: auto; } }
+</style>

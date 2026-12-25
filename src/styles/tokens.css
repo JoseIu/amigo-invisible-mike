@@ -1,0 +1,26 @@
+:root {
+  --night: #0b1730;
+  --deep: #10263a;
+  --forest: #183d33;
+  --moss: #2f6b4a;
+  --leaf: #6fae6a;
+  --gold: #f2c94c;
+  --gold-soft: #f7df95;
+  --cream: #f3e9cc;
+  --parchment: #e9dab0;
+  --ink: #2a2113;
+  --ruby: #d7414e;
+
+  --font-title: "Cinzel", Georgia, serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.2vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.4rem + 5.6vw, 6.5rem);
+
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --radius: 14px;
+  --shadow: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+}

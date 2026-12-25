@@ -1,0 +1,95 @@
+---
+import { site } from "../../data/site";
+import ParallaxScene from "../effects/ParallaxScene.astro";
+import FloatingParticles from "../effects/FloatingParticles.astro";
+import HiddenRupee from "../ui/HiddenRupee.astro";
+---
+
+<ParallaxScene id="portal" labelledby="hero-title" class="hero">
+  <div class="layer sky"></div>
+
+  <div class="layer" data-zoom="0.08" aria-hidden="true">
+    <div class="layer" data-mouse="8"><div class="sun"></div></div>
+  </div>
+
+  <div class="layer" data-zoom="0.12" aria-hidden="true">
+    {[{ top: 12, t: 90, d: -20, s: 1 }, { top: 26, t: 130, d: -90, s: 0.7 }, { top: 7, t: 160, d: -130, s: 0.55 }].map((c) => (
+      <svg class="cloud" viewBox="0 0 200 60" style={`top:${c.top}%;width:${c.s * 280}px;animation-duration:${c.t}s;animation-delay:${c.d}s`}>
+        <path d="M20 55a20 20 0 0 1 8-38 34 34 0 0 1 62-6 28 28 0 0 1 48 10 24 24 0 0 1 42 34z" fill="#fff4dc" opacity="0.75" />
+      </svg>
+    ))}
+  </div>
+
+  <div class="layer" data-zoom="0.2" aria-hidden="true">
+    <div class="layer" data-mouse="10">
+      <svg class="ground mountains" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice">
+        <path d="M-20 500V330L200 140l130 130 190-210 190 230 120-100 160 150 200-240 270 250v150z" fill="#4a6f8a" />
+        <path d="M520 60l-60 66 36-10 26 22 24-30 40 28zM1190 100l-62 74 40-14 24 26 22-26 32 20z" fill="#eaf3f1" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="layer" data-zoom="0.45" aria-hidden="true">
+    <div class="layer" data-mouse="18">
+      <div class="island float">
+        <svg viewBox="0 0 120 110"><path d="M10 40h100L78 72 62 108 48 76z" fill="#5a4a3a" /><ellipse cx="60" cy="40" rx="52" ry="13" fill="#6fae6a" /><path d="M58 38V12l18 8-18 8" fill="#d7414e" stroke="#3b2411" stroke-width="3" /></svg>
+      </div>
+      <svg class="ground hills" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 340V170c180-90 340 10 520 20s300-120 500-80 290 70 420 10v220z" fill="#2f6b4a" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="layer" data-zoom="0.9" aria-hidden="true">
+    <div class="layer" data-mouse="30">
+      <svg class="ground front" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 220V70c130-20 230 90 420 100s260-30 420-20 300 40 600-110v180z" fill="#12352a" />
+        <g fill="#12352a">
+          <path d="M70 110l40-90 40 90zM130 130l35-75 35 75zM1290 90l40-88 40 88zM1360 80l35-70 35 70z" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <FloatingParticles count={26} seed={3} />
+
+  <div class="content" data-hero-content>
+    <p class="eyebrow rise" style="--delay:0.2s">Un regalo para explorar</p>
+    <h1 id="hero-title" class="rise" style="--delay:0.45s">El universo de <span>{site.name}</span></h1>
+    <p class="subtitle rise" style="--delay:0.8s">{site.subtitle}</p>
+    <p class="rise" style="--delay:1.1s">
+      <a class="btn" href="#mapa">{site.startLabel} <span aria-hidden="true">↓</span></a>
+    </p>
+  </div>
+
+  <HiddenRupee style="left:6%;bottom:9%" />
+</ParallaxScene>
+
+<style>
+  :global(.hero) { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+  .sky { z-index: -2; background: linear-gradient(180deg, #0b1730 0%, #1f4470 35%, #5d8fa6 62%, #f0c885 85%, #f6dca4 100%); }
+  .layer[data-zoom] { z-index: -1; transform-origin: 50% 65%; }
+  .sun {
+    position: absolute; left: 50%; top: 52%; translate: -50% -50%;
+    width: min(46vw, 460px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 244 200 / 0.95), rgb(255 214 120 / 0.45) 45%, transparent 70%);
+  }
+  .cloud { position: absolute; left: 0; height: auto; animation: drift linear infinite; }
+  .layer svg.cloud { width: auto; }
+  .ground { bottom: -40px; left: -3%; width: 106%; }
+  .mountains { height: 62%; }
+  .hills { height: 40%; }
+  .front { height: 27%; }
+  .island { position: absolute; right: 5%; top: 10%; width: clamp(80px, 11vw, 160px); }
+  .island svg { position: static; }
+
+  .content { position: relative; z-index: 2; width: min(60rem, 100% - 2rem); padding-block: 5rem 8rem; text-align: center; }
+  .content::before {
+    content: ""; position: absolute; inset: 8% 0 18%; z-index: -1;
+    background: radial-gradient(closest-side, rgb(9 20 42 / 0.6), transparent);
+  }
+  .eyebrow { color: var(--gold-soft); letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; }
+  h1 { font-size: var(--step-4); font-weight: 900; text-shadow: 0 3px 0 #173a2e, 0 10px 40px rgb(0 0 0 / 0.7); margin-block: 0.5rem 1rem; }
+  h1 span { display: block; color: var(--gold); overflow-wrap: anywhere; }
+  .subtitle { font-size: var(--step-1); max-width: 32rem; margin: 0 auto 2rem; text-shadow: 0 2px 12px rgb(0 0 0 / 0.9); }
+</style>

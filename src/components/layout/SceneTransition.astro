@@ -1,0 +1,21 @@
+---
+/** Silueta ondulada que funde una escena con la siguiente. */
+interface Props {
+  color: string;
+  variant?: "hills" | "peaks";
+}
+const { color, variant = "hills" } = Astro.props;
+const path =
+  variant === "hills"
+    ? "M0 80C180 20 320 110 520 70S880 0 1100 55s260 20 340 0v65H0z"
+    : "M0 120V85l120-45 90 35L370 15l140 70 110-40 150 55 170-80 150 65 120-35 230 55v15z";
+---
+
+<div class="transition" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d={path} fill={color}></path></svg>
+</div>
+
+<style>
+  .transition { position: relative; z-index: 3; height: 0; pointer-events: none; }
+  svg { position: absolute; bottom: -1px; width: 100%; height: clamp(50px, 8vw, 120px); max-width: none; }
+</style>

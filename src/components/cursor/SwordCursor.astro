@@ -1,0 +1,44 @@
+<!-- Espada que sigue al ratón. La punta (0,0) es el punto de clic. -->
+<div id="sword-cursor" popover="manual" aria-hidden="true">
+  <div class="trail"></div>
+  <div class="pointer">
+    <div class="tilt">
+      <svg viewBox="-12 0 24 64" width="24" height="64">
+        <g class="sword">
+          <path d="M0 0l5 10v28h-10V10z" fill="#eef6fb" stroke="#2c4256" stroke-width="1.5"></path>
+          <path d="M0 6v30" stroke="#8aa6bd" stroke-width="1.5"></path>
+          <path d="M-11 37q11 8 22 0l-2 8h-18z" fill="#3b5ba5" stroke="#f2c94c" stroke-width="1.5"></path>
+          <path d="M-3 45h6v13h-6z" fill="#2c3f73" stroke="#f2c94c" stroke-width="1"></path>
+          <circle cy="60" r="3.5" fill="#f2c94c"></circle>
+        </g>
+      </svg>
+    </div>
+    <span class="flash"></span>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/cursor";
+</script>
+
+<style is:global>
+  #sword-cursor {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none;
+    z-index: 1000;
+  }
+  html.has-sword, html.has-sword * { cursor: none !important; }
+  #sword-cursor .pointer { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform; }
+  #sword-cursor.is-active .pointer { opacity: 1; }
+  #sword-cursor .tilt { position: absolute; transform-origin: 0 0; rotate: -38deg; }
+  #sword-cursor svg { position: absolute; left: -12px; top: 0; max-width: none; overflow: visible; filter: drop-shadow(1px 3px 3px rgb(0 0 0 / 0.55)); }
+  #sword-cursor .sword { transform-origin: 0 50px; transition: transform 0.15s; }
+  #sword-cursor.is-over svg { filter: drop-shadow(0 0 7px #ffd95a); }
+  #sword-cursor.is-over .sword { transform: scale(1.14); }
+  #sword-cursor.is-hit .sword { animation: swing 0.25s ease-out; }
+  #sword-cursor .flash { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff3b0; opacity: 0; }
+  #sword-cursor.is-hit .flash { animation: flash 0.3s ease-out; }
+  #sword-cursor .trail span { position: absolute; top: -3px; left: -3px; width: 6px; height: 6px; rotate: 45deg; background: #ffe58f; box-shadow: 0 0 8px #ffd95a; opacity: 0; }
+  @keyframes swing { 40% { transform: rotate(-35deg); } }
+  @keyframes flash { from { opacity: 1; scale: 0.2; } to { opacity: 0; scale: 1.4; } }
+</style>

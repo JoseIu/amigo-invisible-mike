@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@fontsource/cinzel@6.0.0'
+  - '@fontsource/nunito@6.0.0'

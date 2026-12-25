@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  text?: string;
+}
+const { id, eyebrow, title, text } = Astro.props;
+---
+
+<header class="heading" data-reveal>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={id}>{title}</h2>
+  {text && <p class="lead">{text}</p>}
+</header>
+
+<style>
+  .heading { max-width: 42rem; margin: 0 auto clamp(2rem, 5vw, 3.5rem); text-align: center; }
+  .eyebrow { color: var(--gold); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; }
+  h2 { font-size: var(--step-3); color: var(--cream); text-shadow: 0 4px 24px rgb(0 0 0 / 0.55); margin-block: 0.3rem 0.8rem; }
+  h2::after {
+    content: "✦"; display: block; margin-top: 0.4rem; font-size: 1rem; color: var(--gold);
+    background: linear-gradient(90deg, transparent, var(--gold) 35% 45%, transparent 45% 55%, var(--gold) 55% 65%, transparent) center / 100% 1px no-repeat;
+  }
+</style>

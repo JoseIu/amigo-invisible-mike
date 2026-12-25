@@ -1,0 +1,57 @@
+---
+import type { Interest } from "../../data/interests";
+interface Props {
+  interest: Interest;
+}
+const { interest } = Astro.props;
+const { title, category, description, image, alt, size, placeholder, featured } = interest;
+---
+
+<li class:list={["slot", `slot--${size}`]} data-reveal>
+  <article class:list={["card", "parchment", { "card--featured": featured, "card--example": placeholder }]} data-tilt data-discover tabindex="0">
+    <img src={image} alt={alt} width="400" height="300" loading="lazy" decoding="async" />
+    <div class="body">
+      <p class="tags">
+        <span class="tag">{category}</span>
+        {placeholder && <span class="tag tag--example">Ejemplo</span>}
+      </p>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </article>
+</li>
+
+<style>
+  .slot { grid-column: span 4; grid-row: span 2; min-width: 0; }
+  .slot--large { grid-column: span 6; grid-row: span 3; }
+  .slot--tall { grid-column: span 3; grid-row: span 3; }
+  .slot--wide { grid-column: span 5; grid-row: span 2; }
+  .slot--small { grid-column: span 3; grid-row: span 2; }
+  .slot:nth-child(3n) { rotate: 1.4deg; }
+  .slot:nth-child(3n + 1) { rotate: -1.1deg; }
+
+  .card { display: flex; flex-direction: column; height: 100%; padding: 12px; overflow: hidden; }
+  .card::before {
+    content: ""; position: absolute; top: -8px; left: 50%; translate: -50% 0;
+    width: 22px; height: 22px; rotate: 45deg;
+    background: var(--gold); border: 3px solid #8a6a22;
+  }
+  .card:hover, .card:focus-visible { box-shadow: 0 0 34px rgb(242 201 76 / 0.6), var(--shadow); }
+  .card--featured { border: 3px solid var(--gold); }
+  img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; border-radius: 8px; transition: scale 0.4s; }
+  .card:hover img, .card:focus-visible img { scale: 1.04; }
+  .body { position: relative; padding: 0.7rem 0.3rem 0.1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  h3 { font-size: var(--step-1); margin-block: 0.3rem 0.1rem; }
+  .body p { line-height: 1.4; font-size: 0.95rem; }
+  .card--example h3 { opacity: 0.85; }
+
+  @media (max-width: 900px) {
+    .slot, .slot--tall, .slot--small { grid-column: span 3; grid-row: span 3; }
+    .slot--large, .slot--wide { grid-column: span 6; grid-row: span 3; }
+  }
+  @media (max-width: 560px) {
+    .slot.slot { grid-column: 1 / -1; grid-row: auto; }
+    img { flex: none; aspect-ratio: 4 / 3; }
+  }
+</style>

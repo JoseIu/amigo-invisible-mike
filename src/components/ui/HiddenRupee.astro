@@ -1,0 +1,25 @@
+---
+/** Easter egg: rupia escondida. Colócala dentro de un contenedor posicionado. */
+interface Props {
+  style: string;
+  color?: string;
+}
+const { style, color = "#4fd08a" } = Astro.props;
+---
+
+<button type="button" class="hidden-rupee" style={style} data-hidden-rupee aria-label="Recoger rupia escondida">
+  <svg viewBox="0 0 20 32" width="16" height="26" aria-hidden="true">
+    <path d="M10 0l10 8v16l-10 8L0 24V8z" fill={color}></path>
+    <path d="M10 5l5 5v12l-5 5-5-5V10z" fill="#fff" opacity="0.45"></path>
+  </svg>
+</button>
+
+<style>
+  .hidden-rupee {
+    position: absolute; z-index: 5; display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; border: 0; background: none;
+    opacity: 0.65; pointer-events: auto; transition: opacity 0.2s, scale 0.2s;
+  }
+  .hidden-rupee:hover, .hidden-rupee:focus-visible { opacity: 1; scale: 1.25; filter: drop-shadow(0 0 8px #a4f0c4); }
+  .hidden-rupee:global(.is-found) { visibility: hidden; }
+</style>

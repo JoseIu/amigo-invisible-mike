@@ -1,0 +1,25 @@
+---
+/**
+ * Escena con capas. Dentro:
+ *   data-speed="0.4"  → parallax vertical con el scroll
+ *   data-x="12"       → desplazamiento lateral (% del propio ancho)
+ *   data-mouse="20"   → reacción al ratón (px)
+ * Usa un elemento distinto para cada atributo y para las animaciones CSS.
+ */
+interface Props {
+  id: string;
+  labelledby: string;
+  class?: string;
+}
+const { id, labelledby, class: className } = Astro.props;
+---
+
+<section id={id} class:list={["scene", className]} aria-labelledby={labelledby} data-scene>
+  <slot />
+</section>
+
+<style is:global>
+  .scene { position: relative; overflow: clip; isolation: isolate; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  .layer svg { position: absolute; width: 100%; max-width: none; }
+</style>

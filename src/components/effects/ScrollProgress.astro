@@ -1,0 +1,28 @@
+<div class="bar" aria-hidden="true"><span data-progress></span></div>
+<div class="hud">
+  <p class="hud-item" data-tooltip="Hay rupias escondidas por el mundo">
+    <svg viewBox="0 0 20 32" width="12" height="20" aria-hidden="true"><path d="M10 0l10 8v16l-10 8L0 24V8z" fill="#4fd08a"></path><path d="M10 5l5 5v12l-5 5-5-5V10z" fill="#a4f0c4"></path></svg>
+    <span class="visually-hidden">Rupias escondidas encontradas:</span>
+    <span data-rupee-count>0</span>
+  </p>
+  <button type="button" class="hud-item" data-sound-toggle aria-pressed="false">
+    <span aria-hidden="true">♪</span> Sonido: <span data-sound-label>no</span>
+  </button>
+</div>
+
+<style>
+  .bar { position: fixed; inset: 0 0 auto; z-index: 50; height: 5px; background: rgb(0 0 0 / 0.35); }
+  .bar span {
+    display: block; height: 100%; transform-origin: left; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--leaf), var(--gold));
+  }
+  .hud { position: fixed; top: 0.9rem; right: 0.9rem; z-index: 50; display: flex; gap: 0.5rem; }
+  .hud-item {
+    display: flex; align-items: center; gap: 0.4rem; margin: 0;
+    min-height: 2.5rem; padding: 0.3rem 0.9rem;
+    border: 1px solid rgb(242 201 76 / 0.7); border-radius: 999px;
+    background: rgb(11 23 48 / 0.85);
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .hud-item[data-tooltip]::after { bottom: auto; top: calc(100% + 8px); }
+</style>

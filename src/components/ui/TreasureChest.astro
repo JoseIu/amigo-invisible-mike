@@ -1,0 +1,41 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  message: string;
+}
+const { id, label, message } = Astro.props;
+---
+
+<div class="chest">
+  <button type="button" class="chest-button" data-chest aria-expanded="false" aria-controls={id}>
+    <svg viewBox="0 0 160 130" width="160" height="130" aria-hidden="true">
+      <ellipse class="light" cx="80" cy="62" rx="56" ry="26" fill="#fff1a8"></ellipse>
+      <g class="lid">
+        <path d="M16 62V46c0-20 14-32 32-32h64c18 0 32 12 32 32v16z" fill="#8a5a2b" stroke="#3b2411" stroke-width="4"></path>
+        <path d="M42 16v46M118 16v46" stroke="#d9b44a" stroke-width="9"></path>
+      </g>
+      <path d="M16 62h128v54H16z" fill="#704520" stroke="#3b2411" stroke-width="4"></path>
+      <path d="M42 62v54M118 62v54M16 66h128" stroke="#d9b44a" stroke-width="9"></path>
+      <rect x="68" y="58" width="24" height="28" rx="4" fill="#f2c94c" stroke="#3b2411" stroke-width="3"></rect>
+      <circle cx="80" cy="70" r="4" fill="#3b2411"></circle>
+    </svg>
+    <span class="label">{label}</span>
+  </button>
+  <div aria-live="polite">
+    <p id={id} class="message parchment" hidden>{message}</p>
+  </div>
+</div>
+
+<style>
+  .chest { display: grid; justify-items: center; gap: 1rem; }
+  .chest-button { display: grid; justify-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border: 0; border-radius: var(--radius); background: none; }
+  .label { font-family: var(--font-title); font-weight: 700; color: var(--gold-soft); }
+  svg { overflow: visible; transition: scale 0.25s; }
+  .chest-button:hover svg { scale: 1.07; }
+  .lid { transform-origin: 16px 62px; transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .light { opacity: 0; transition: opacity 0.4s; filter: blur(8px); }
+  [aria-expanded="true"] .lid { transform: translateY(-16px) rotate(-14deg); }
+  [aria-expanded="true"] .light { opacity: 0.95; }
+  .message { max-width: 30rem; padding: 1.2rem 1.5rem; text-align: center; font-weight: 700; animation: pop-in 0.5s 0.15s backwards; }
+</style>

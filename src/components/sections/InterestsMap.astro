@@ -1,0 +1,134 @@
+---
+import { zones, interests } from "../../data/interests";
+import ParallaxScene from "../effects/ParallaxScene.astro";
+import FloatingParticles from "../effects/FloatingParticles.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import HiddenRupee from "../ui/HiddenRupee.astro";
+import ZoneIcon from "../ui/ZoneIcon.astro";
+
+const byZone = (id: string) => interests.filter((i) => i.zone === id);
+const confirmed = (id: string) => byZone(id).filter((i) => !i.placeholder);
+
+// Caminos: recorren las islas exteriores y unen el centro con Hyrule.
+const outer = ["lugares", "juegos", "series", "pelis", "musica", "personajes", "aficiones", "comida", "lugares"];
+const point = (id: string) => {
+  const z = zones.find((zone) => zone.id === id)!;
+  return { x: z.x * 10, y: z.y * 6.5 };
+};
+const curve = (ids: string[]) =>
+  ids
+    .map(point)
+    .map((p, i, all) => {
+      if (i === 0) return `M${p.x} ${p.y}`;
+      const prev = all[i - 1]!;
+      const bend = i % 2 ? 28 : -28;
+      return `Q${(prev.x + p.x) / 2 + bend} ${(prev.y + p.y) / 2 + bend} ${p.x} ${p.y}`;
+    })
+    .join(" ");
+const routes = [curve(outer), curve(["juegos", "hyrule", "aficiones"]), curve(["hyrule", "bromas", "personajes"])];
+---
+
+<ParallaxScene id="mapa" labelledby="map-title" class="map-scene">
+  <FloatingParticles count={14} seed={7} color="#bfe8ff" />
+  <div class="layer" aria-hidden="true">
+    <div class="layer" data-x="10"><div class="haze haze--a"></div></div>
+    <div class="layer" data-x="-12"><div class="haze haze--b"></div></div>
+  </div>
+
+  <div class="wrap">
+    <SectionHeading id="map-title" eyebrow="Primera parada" title="El mapa de sus gustos" text="Cada isla guarda una parte de su mundo. Pulsa una para explorarla." />
+
+    <div class="map parchment" data-reveal>
+      <svg class="routes" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+        {routes.map((d) => <path d={d} />)}
+      </svg>
+      <ul>
+        {zones.map((zone, i) => (
+          <li style={`--x:${zone.x}%;--y:${zone.y}%;--zone:${zone.color}`} class:list={{ main: zone.id === "hyrule" }}>
+            <button type="button" class:list={["zone", { locked: confirmed(zone.id).length === 0 }]} data-open={`zone-${zone.id}`} aria-haspopup="dialog">
+              <span class="isle float" style={`--float-time:${5 + (i % 4)}s;animation-delay:${-i}s`}>
+                <svg class="land" viewBox="0 0 120 80" aria-hidden="true">
+                  <path d="M8 30h104L84 56 62 78 44 58z" fill="#7a5c3e" />
+                  <ellipse cx="60" cy="30" rx="54" ry="18" fill="var(--zone)" />
+                </svg>
+                <ZoneIcon name={zone.icon} />
+              </span>
+              <span class="name">{zone.name}</span>
+              <span class="category">{zone.category}</span>
+              {confirmed(zone.id).length === 0 && <span class="status">Por descubrir</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <HiddenRupee style="right:2%;bottom:3%" color="#4f8fd0" />
+    </div>
+  </div>
+
+  {zones.map((zone) => (
+    <dialog id={`zone-${zone.id}`} class="parchment" aria-labelledby={`zone-${zone.id}-title`} data-lenis-prevent>
+      <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+      <span class="tag">{zone.category}</span>
+      <h3 id={`zone-${zone.id}-title`}>{zone.name}</h3>
+      <p>{zone.hint}</p>
+      {byZone(zone.id).length === 0 ? (
+        <p class="empty">Esta isla sigue cubierta por la niebla.</p>
+      ) : (
+        <ul class="finds">
+          {byZone(zone.id).map((item) => (
+            <li>
+              <img src={item.image} alt={item.alt} width="96" height="72" loading="lazy" />
+              <div>
+                <h4>{item.title} {item.placeholder && <span class="tag tag--example">Ejemplo</span>}</h4>
+                <p>{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {zone.id === "hyrule" && <p><a class="btn" href="#hyrule" data-close-dialog>Viajar a Hyrule</a></p>}
+    </dialog>
+  ))}
+</ParallaxScene>
+
+<style>
+  :global(.map-scene) { padding-block: var(--space-section); background: linear-gradient(180deg, #12352a, #10263a 30%, #0d2f45 75%, #10263a); }
+  .haze { position: absolute; width: 50vw; height: 50vw; border-radius: 50%; }
+  .haze--a { left: -10vw; top: 5%; background: radial-gradient(closest-side, rgb(111 174 106 / 0.28), transparent); }
+  .haze--b { right: -10vw; bottom: 0; background: radial-gradient(closest-side, rgb(106 169 216 / 0.25), transparent); }
+  .wrap { position: relative; }
+
+  .map { position: relative; padding: 1.5rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .map > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 42%), 1fr)); gap: 1rem; }
+  .routes { display: none; }
+  li.main { order: -1; }
+
+  .zone { display: grid; justify-items: center; align-content: start; gap: 0.1rem; width: 100%; padding: 0.5rem; border: 0; border-radius: var(--radius); background: none; text-align: center; line-height: 1.25; }
+  .isle { position: relative; display: block; width: 7.5rem; transition: scale 0.3s; }
+  .main .isle { width: 9.5rem; }
+  .isle :global(.zone-icon) { position: absolute; left: 50%; bottom: 52%; translate: -50% 0; width: 42%; height: auto; }
+  .land { width: 100%; }
+  .zone:hover .isle, .zone:focus-visible .isle { scale: 1.12; }
+  .zone:hover .land, .zone:focus-visible .land { filter: drop-shadow(0 0 14px var(--zone)); }
+  .main .land { animation: glow 3.5s ease-in-out infinite; }
+  .locked .land { filter: saturate(0.45); }
+  .name { font-family: var(--font-title); font-weight: 700; font-size: 0.95rem; margin-top: 0.3rem; }
+  .category { font-size: 0.8rem; }
+  .status { font-size: 0.72rem; font-weight: 700; font-style: italic; color: #6d4a1a; }
+
+  @media (min-width: 1000px) {
+    .map { aspect-ratio: 1000 / 670; padding: 0; }
+    .map > ul { display: block; position: absolute; inset: 0; }
+    .map > ul > li { position: absolute; left: var(--x); top: var(--y); translate: -50% -2.5rem; width: 11rem; }
+    .routes { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+    .routes path { fill: none; stroke: #9a6b22; stroke-width: 3; stroke-dasharray: 12 10; stroke-linecap: round; filter: drop-shadow(0 0 5px #ffd76a); animation: dash 2.5s linear infinite; }
+  }
+
+  dialog h3 { font-size: var(--step-3); margin-block: 0.5rem; }
+  .finds { display: grid; gap: 0.8rem; margin-top: 1rem; }
+  .finds li { display: flex; gap: 0.8rem; align-items: center; }
+  .finds img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+  h4 { margin: 0; font-family: var(--font-title); }
+  .empty { margin-top: 1rem; font-style: italic; font-weight: 700; }
+  dialog .btn { margin-top: 1.2rem; }
+</style>

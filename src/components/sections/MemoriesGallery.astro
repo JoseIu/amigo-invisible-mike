@@ -1,0 +1,58 @@
+---
+import { memories } from "../../data/memories";
+import ParallaxScene from "../effects/ParallaxScene.astro";
+import FloatingParticles from "../effects/FloatingParticles.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<ParallaxScene id="recuerdos" labelledby="memories-title" class="memories-scene">
+  <FloatingParticles count={10} seed={19} color="#ffc98a" />
+  <div class="wrap">
+    <SectionHeading id="memories-title" eyebrow="La hoguera" title="Galería de recuerdos" text="Momentos para sentarse junto al fuego y volver a mirar." />
+    <ul class="table">
+      {memories.map((memory, i) => (
+        <li data-reveal>
+          <div data-speed={i % 2 ? "0.08" : "-0.08"}>
+            <button type="button" class="photo" style={`--tilt:${memory.tilt}deg`} data-tilt data-photo data-src={memory.image} data-alt={memory.alt} data-title={memory.title} data-text={memory.text} aria-haspopup="dialog">
+              <img src={memory.image} alt={memory.alt} width="400" height="300" loading="lazy" decoding="async" />
+              <span class="title">{memory.title}</span>
+              <span class="text">{memory.text}</span>
+              {memory.placeholder && <span class="tag tag--example">Ejemplo</span>}
+              <span class="visually-hidden">Ampliar</span>
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog id="photo-dialog" class="parchment" aria-labelledby="photo-title" data-lenis-prevent>
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+    <h3 id="photo-title"></h3>
+    <img id="photo-image" alt="" />
+    <p id="photo-text"></p>
+  </dialog>
+</ParallaxScene>
+
+<style>
+  :global(.memories-scene) {
+    padding-block: var(--space-section);
+    background: repeating-linear-gradient(92deg, transparent 0 7rem, rgb(0 0 0 / 0.14) 7rem 7.15rem), linear-gradient(180deg, #1a2147, #4a2f22 18%, #5a3a26 80%, #2c1f3a);
+  }
+  .wrap { position: relative; }
+  .table { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); }
+  li { width: min(19rem, 100%); }
+  .photo {
+    display: grid; justify-items: center; gap: 0.3rem; width: 100%; padding: 12px 12px 18px;
+    border: 0; background: #faf6ea; color: var(--ink); box-shadow: var(--shadow);
+    rotate: var(--tilt);
+    transition: transform 0.2s ease-out, rotate 0.3s, scale 0.3s;
+  }
+  .photo:hover, .photo:focus-visible { rotate: 0deg; scale: 1.04; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .title { font-family: var(--font-title); font-weight: 700; margin-top: 0.4rem; }
+  .text { font-size: 0.9rem; line-height: 1.4; }
+  #photo-dialog { width: min(48rem, 100% - 2rem); text-align: center; }
+  #photo-image { width: 100%; max-height: 60vh; object-fit: contain; margin-block: 1rem; }
+  #photo-title { font-size: var(--step-1); }
+</style>

@@ -1,0 +1,28 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import SiteLayout from "../components/layout/SiteLayout.astro";
+import SceneTransition from "../components/layout/SceneTransition.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import InterestsMap from "../components/sections/InterestsMap.astro";
+import ZeldaSection from "../components/sections/ZeldaSection.astro";
+import FavoritesCollage from "../components/sections/FavoritesCollage.astro";
+import MemoriesGallery from "../components/sections/MemoriesGallery.astro";
+import FinalSection from "../components/sections/FinalSection.astro";
+import { site } from "../data/site";
+---
+
+<MainLayout title={`El universo de ${site.name}`} description={site.subtitle}>
+  <SiteLayout>
+    <HeroSection />
+    <SceneTransition color="#12352a" />
+    <InterestsMap />
+    <SceneTransition color="#10263a" variant="peaks" />
+    <ZeldaSection />
+    <SceneTransition color="#183d33" />
+    <FavoritesCollage />
+    <SceneTransition color="#1a2147" variant="peaks" />
+    <MemoriesGallery />
+    <SceneTransition color="#2c1f3a" />
+    <FinalSection />
+  </SiteLayout>
+</MainLayout>

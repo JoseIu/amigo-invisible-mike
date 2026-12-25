@@ -1,0 +1,37 @@
+---
+interface Props {
+  count?: number;
+  color?: string;
+  seed?: number;
+}
+const { count = 18, color = "#f7df95", seed = 1 } = Astro.props;
+
+// Pseudoaleatorio determinista: mismo resultado en cada compilación.
+const rand = (n: number) => {
+  const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+const motes = Array.from({ length: count }, (_, i) => ({
+  left: rand(i + 1) * 100,
+  top: 15 + rand(i + 50) * 85,
+  size: 2 + rand(i + 100) * 4,
+  time: 6 + rand(i + 150) * 8,
+  delay: -rand(i + 200) * 12,
+}));
+---
+
+<div class="motes" aria-hidden="true" style={`--mote:${color}`}>
+  {motes.map((m) => (
+    <span style={`left:${m.left}%;top:${m.top}%;width:${m.size}px;height:${m.size}px;animation-duration:${m.time}s;animation-delay:${m.delay}s`} />
+  ))}
+</div>
+
+<style>
+  .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  span {
+    position: absolute; border-radius: 50%;
+    background: var(--mote); box-shadow: 0 0 10px 2px var(--mote);
+    opacity: 0; animation: mote linear infinite;
+  }
+  @media (max-width: 700px) { span:nth-child(2n) { display: none; } }
+</style>

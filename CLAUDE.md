@@ -5,11 +5,13 @@ Web-regalo de una sola página para un amigo del usuario: un collage interactivo
 ## Reglas que no se pueden romper
 
 - **No inventar gustos, recuerdos ni datos personales.** Se llama Miguel y prefiere **Mike**. Confirmado: *The Legend of Zelda*, comida vegana, Marina and the Diamonds y las bromas internas "el saca leches 3mil" y "Calamardo wapo" (no inventar su historia; la imagen de Calamardo la aportó el usuario). Lo demás se marca con `placeholder: true` (se ve como "Ejemplo") o con el prefijo `[PERSONALIZAR]`.
-- **Arte original** (excepción pedida por el usuario: las imágenes que aporta él, como Calamardo o el Link que sigue el scroll). Nada de logotipos, personajes, mapas, ilustraciones ni música de Nintendo. El emblema de "tres luces" sustituye a propósito a la Trifuerza. Mantener el aviso de proyecto de fan no oficial.
+- **Arte original** (excepción pedida por el usuario: las imágenes que aporta él, como Calamardo; el recorte de Link que seguía el scroll está en el commit `5b2cb2e`). Nada de logotipos, personajes, mapas, ilustraciones ni música de Nintendo. El emblema de "tres luces" sustituye a propósito a la Trifuerza. Mantener el aviso de proyecto de fan no oficial.
 - **Astro primero.** No hay React ni ninguna isla; no añadirlo sin una necesidad real.
 - **Sonido apagado por defecto** y la web debe funcionar entera sin él.
 
 ## Comandos
+
+Se usa **pnpm** (`pnpm add ...`); `package-lock.json` está desactualizado.
 
 ```bash
 npm run dev       # desarrollo (http://localhost:4321)
@@ -29,7 +31,7 @@ Astro 7, TypeScript 6 (no subir a 7 sin comprobar que `@astrojs/check` lo admite
 | Orden de las escenas | `src/pages/index.astro` |
 | Escenas (hero, mapa, Hyrule, inventario, recuerdos, cierre) | `src/components/sections/` |
 | Parallax, scroll suave y apariciones | `src/scripts/parallax.ts` |
-| Personaje que sigue el scroll (recortes `companero*.webp`) | `src/components/effects/Explorer.astro` + `src/scripts/explorer.ts` |
+| Aventurero 3D original (Three.js) que sigue el scroll | `src/components/effects/Explorer.astro` + `src/scripts/explorer.ts` + `explorer-model.ts` |
 | Cursor de espada | `src/scripts/cursor.ts` + `src/components/cursor/SwordCursor.astro` |
 | Diálogos, cofres, rupias, sonido, inclinación | `src/scripts/interactions.ts` |
 | Colores, tipografías, espaciado | `src/styles/tokens.css` |

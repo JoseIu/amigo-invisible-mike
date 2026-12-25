@@ -1,17 +1,12 @@
 ---
 /**
- * Personaje que baja por la derecha siguiendo el scroll. Es decorativo.
- * Las imágenes son recortes de una ilustración aportada por el usuario.
+ * Aventurero 3D original que baja por la derecha siguiendo el scroll.
+ * Es decorativo: si no hay WebGL, simplemente no aparece.
  */
 ---
 
 <div class="explorer" aria-hidden="true" data-explorer>
-  <div class="facing">
-    <img class="hero-figure" src="/images/companero.webp" alt="" width="242" height="437" />
-  </div>
-  <div class="fairy">
-    <img src="/images/companero-hada.webp" alt="" width="70" height="85" />
-  </div>
+  <canvas></canvas>
 </div>
 
 <script>
@@ -20,31 +15,11 @@
 
 <style>
   .explorer {
-    position: fixed; top: 0; right: 0.4rem; z-index: 40;
-    width: 5.5rem; pointer-events: none; will-change: transform;
+    position: fixed; top: 0; right: 0; z-index: 40;
+    width: 7.5rem; height: 11rem; pointer-events: none; will-change: transform;
   }
-  img { width: 100%; height: auto; }
-  /* La imagen mira a la derecha; por defecto se gira hacia el contenido. */
-  .facing { transform: scaleX(var(--face, -1)); transition: transform 0.2s; }
-  .hero-figure { transform-origin: 50% 100%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.55)); }
-  .explorer:global(.is-walking) .hero-figure { animation: walk 0.5s ease-in-out infinite; }
-
-  .fairy {
-    position: absolute; top: -1.2rem; left: -0.6rem; width: 2.2rem;
-    transform: translate(var(--fly-x, 0px), var(--fly-y, 0px));
-    transition: transform 0.5s ease-out;
-  }
-  .fairy img { animation: float 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px #bfe8ff); }
-
-  @keyframes walk {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    25%, 75% { transform: translateY(-5px) rotate(0deg); }
-    50% { transform: translateY(0) rotate(4deg); }
-  }
+  canvas { display: block; width: 100%; height: 100%; }
 
   /* En pantallas estrechas se hace pequeño para no tapar el texto. */
-  @media (max-width: 900px) {
-    .explorer { width: 3rem; right: 0.1rem; }
-    .fairy { width: 1.3rem; top: -0.7rem; left: -0.3rem; }
-  }
+  @media (max-width: 900px) { .explorer { width: 4rem; height: 5.9rem; } }
 </style>

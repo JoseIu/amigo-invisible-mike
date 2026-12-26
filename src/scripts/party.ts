@@ -12,7 +12,7 @@ if (box) {
     document.dispatchEvent(new CustomEvent("party:toggle", { detail: open }));
     if (open) {
       // Abrir el cofre es una acción explícita: la canción suena siempre.
-      song ??= Object.assign(new Audio("/audio/temperatura.mp3"), { loop: true });
+      song ??= Object.assign(new Audio("/audio/temperatura.m4a"), { loop: true });
       song.currentTime = 0;
       song.play().catch((error) => console.warn("No se ha podido reproducir la canción:", error));
       dancer ??= import("./dancer-model").then(({ mountDancer }) => mountDancer(canvas, calm));

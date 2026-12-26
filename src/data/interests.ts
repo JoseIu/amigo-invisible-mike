@@ -61,8 +61,8 @@ export const interests: Interest[] = [
     zone: "hyrule",
     featured: true,
   },
-  { id: "sacaleches", title: "El saca leches 3mil", category: "Bromas internas", description: "Quien lo sabe, lo sabe.", image: "/images/saca-leches-3mil.svg", alt: "Artefacto legendario inventado con el número 3000", size: "tall", zone: "bromas", sound: "/audio/SacaLeches_3000.mp3" },
-  { id: "calamardo", title: "Calamardo wapo", category: "Bromas internas", description: "Belleza certificada. No se admiten reclamaciones.", image: "/images/calamardo-wapo.jpeg", alt: "Calamardo en su versión guapa", size: "tall", zone: "bromas", sound: "/audio/es-hermoso.mp3" },
+  { id: "sacaleches", title: "El saca leches 3mil", category: "Bromas internas", description: "Quien lo sabe, lo sabe.", image: "/images/saca-leches-3mil.svg", alt: "Artefacto legendario inventado con el número 3000", size: "tall", zone: "bromas", sound: "/audio/SacaLeches_3000.m4a" },
+  { id: "calamardo", title: "Calamardo wapo", category: "Bromas internas", description: "Belleza certificada. No se admiten reclamaciones.", image: "/images/calamardo-wapo.webp", alt: "Calamardo en su versión guapa", size: "tall", zone: "bromas", sound: "/audio/es-hermoso.m4a" },
   { id: "vegana", title: "Comida vegana", category: "Comida y bebida", description: "La recompensa perfecta tras cada mazmorra.", image: "/images/comida-vegana.svg", alt: "Cuenco de verduras de colores", size: "wide", zone: "comida" },
   { id: "marina", title: "Marina and the Diamonds", category: "Música", description: "La banda sonora de la aventura.", image: "/images/marina.svg", alt: "Diamantes brillantes y notas musicales", size: "wide", zone: "musica" },
 ];

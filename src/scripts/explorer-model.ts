@@ -30,7 +30,9 @@ export interface ExplorerInput {
   x: number;
   y: number;
   hasPointer: boolean;
-  walkingUntil: number;
+  /** Velocidad del paseo en píxeles por segundo. */
+  vx: number;
+  vy: number;
 }
 
 // Sombreado en tres tonos, estilo dibujo animado.
@@ -182,8 +184,9 @@ export function mountExplorer(host: HTMLElement, input: ExplorerInput, calm: Med
     const time = still ? 0 : now / 1000;
     const ease = still ? 1 : 1 - Math.exp(-delta * 7);
 
-    stride += ((!still && now < input.walkingUntil ? 1 : 0) - stride) * ease;
-    phase += delta * 10 * stride;
+    const speed = Math.hypot(input.vx, input.vy);
+    stride += ((!still && speed > 8 ? 1 : 0) - stride) * ease;
+    phase += delta * clamp(speed / 30, 12) * stride;
 
     // Dirección del ratón respecto al personaje.
     let dx = -260;
@@ -194,11 +197,13 @@ export function mountExplorer(host: HTMLElement, input: ExplorerInput, calm: Med
       dy = input.y - (box.top + box.height * 0.3);
     }
 
-    // Parado se gira hacia el ratón; andando se pone de perfil.
+    // Parado se gira hacia el ratón; andando mira hacia donde va
+    // (hacia abajo, de frente; hacia arriba, de espaldas).
     const lookYaw = clamp(Math.atan(dx / 320), 1);
-    const bodyYaw = lookYaw * 0.55 * (1 - stride) - 0.95 * stride;
-    hero.root.rotation.y += (bodyYaw - hero.root.rotation.y) * ease;
-    hero.head.rotation.y += (clamp(lookYaw - hero.root.rotation.y, 0.8) - hero.head.rotation.y) * ease;
+    const bodyYaw = stride > 0.5 && speed > 8 ? Math.atan2(input.vx, input.vy) : lookYaw * 0.55;
+    const turn = bodyYaw - hero.root.rotation.y;
+    hero.root.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * ease; // por el camino corto
+    hero.head.rotation.y += (clamp((lookYaw - hero.root.rotation.y) * (1 - stride), 0.8) - hero.head.rotation.y) * ease;
     hero.head.rotation.x += (clamp(Math.atan(dy / 600), 0.35) - hero.head.rotation.x) * ease;
 
     const swing = Math.sin(phase) * 0.7 * stride;

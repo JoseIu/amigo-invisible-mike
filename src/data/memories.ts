@@ -52,13 +52,4 @@ export const memories: Memory[] = [
     tilt: 6,
     focus: "50% 0%",
   },
-  {
-    id: "m5",
-    title: "[Foto 5]",
-    text: "[PERSONALIZAR] La última aventura juntos.",
-    image: "/images/foto-ejemplo.svg",
-    alt: "Hueco para una fotografía",
-    tilt: -4,
-    placeholder: true,
-  },
 ];

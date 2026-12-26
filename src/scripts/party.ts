@@ -9,6 +9,7 @@ if (box) {
 
   box.addEventListener("chest:toggle", (event) => {
     const open = (event as CustomEvent<boolean>).detail;
+    document.dispatchEvent(new CustomEvent("party:toggle", { detail: open }));
     if (open) {
       // Abrir el cofre es una acción explícita: la canción suena siempre.
       song ??= Object.assign(new Audio("/audio/temperatura.mp3"), { loop: true });

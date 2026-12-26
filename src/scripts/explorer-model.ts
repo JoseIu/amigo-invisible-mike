@@ -33,6 +33,8 @@ export interface ExplorerInput {
   /** Velocidad del paseo en píxeles por segundo. */
   vx: number;
   vy: number;
+  /** Está aplaudiendo. */
+  clap: boolean;
 }
 
 // Sombreado en tres tonos, estilo dibujo animado.
@@ -132,7 +134,7 @@ function buildAdventurer() {
   const smile = part(head, new TorusGeometry(0.07, 0.014, 6, 16, Math.PI), colors.eye, 0, -0.13, 0.42);
   smile.rotation.z = Math.PI;
 
-  return { root, torso, head, legs, arms, eyes };
+  return { root, torso, head, legs, arms, eyes, lantern };
 }
 
 function buildFairy() {
@@ -200,7 +202,8 @@ export function mountExplorer(host: HTMLElement, input: ExplorerInput, calm: Med
     // Parado se gira hacia el ratón; andando mira hacia donde va
     // (hacia abajo, de frente; hacia arriba, de espaldas).
     const lookYaw = clamp(Math.atan(dx / 320), 1);
-    const bodyYaw = stride > 0.5 && speed > 8 ? Math.atan2(input.vx, input.vy) : lookYaw * 0.55;
+    const walking = stride > 0.5 && speed > 8;
+    const bodyYaw = walking ? Math.atan2(input.vx, input.vy) : input.clap ? 0 : lookYaw * 0.55;
     const turn = bodyYaw - hero.root.rotation.y;
     hero.root.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * ease; // por el camino corto
     hero.head.rotation.y += (clamp((lookYaw - hero.root.rotation.y) * (1 - stride), 0.8) - hero.head.rotation.y) * ease;
@@ -212,6 +215,21 @@ export function mountExplorer(host: HTMLElement, input: ExplorerInput, calm: Med
     hero.arms[0]!.rotation.x = -swing * 0.8;
     hero.arms[1]!.rotation.x = swing * 0.4 - 0.25;
     hero.root.position.y = Math.abs(Math.cos(phase)) * 0.09 * stride;
+
+    // Aplausos: brazos al frente que se juntan y se separan, con saltitos.
+    const clapping = input.clap && !walking;
+    hero.lantern.visible = !clapping;
+    hero.arms.forEach((arm, i) => {
+      const side = i ? 1 : -1;
+      const open = still ? 0 : Math.abs(Math.sin(time * 9));
+      if (clapping) {
+        arm.rotation.x = -1.45;
+        arm.rotation.z = side * (-0.58 + open * 0.75);
+      } else {
+        arm.rotation.z = side * 0.32;
+      }
+    });
+    if (clapping && !still) hero.root.position.y = Math.abs(Math.sin(time * 4.5)) * 0.08;
     hero.torso.scale.y = 1 + Math.sin(time * 2) * 0.012 * (1 - stride); // respiración
 
     const blink = !still && time % 4 < 0.12 ? 0.15 : 1.35;

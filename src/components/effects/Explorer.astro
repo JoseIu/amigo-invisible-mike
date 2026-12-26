@@ -7,6 +7,7 @@
 
 <div class="explorer" aria-hidden="true" data-explorer>
   <canvas></canvas>
+  <p class="bubble">¡Dale, dale!</p>
 </div>
 
 <script>
@@ -19,6 +20,23 @@
     width: 7.5rem; height: 11rem; pointer-events: none; will-change: transform;
   }
   canvas { display: block; width: 100%; height: 100%; }
+
+  /* Bocadillo estilo videojuego */
+  .bubble {
+    position: absolute; bottom: calc(100% - 1.4rem); left: 50%; margin: 0;
+    width: max-content; padding: 0.35rem 0.8rem;
+    border: 3px solid var(--gold); border-radius: 8px; background: var(--night);
+    box-shadow: 0 0 0 3px var(--night), var(--shadow);
+    font-family: var(--font-title); font-weight: 900; font-size: 1rem; color: var(--cream);
+    translate: -50% 8px; scale: 0.6; opacity: 0;
+    transition: opacity 0.2s, scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1), translate 0.3s;
+  }
+  .bubble::after {
+    content: "▼"; position: absolute; top: calc(100% - 2px); left: 50%; translate: -50% 0;
+    font-size: 0.8rem; line-height: 1; color: var(--gold);
+  }
+  .explorer:global(.is-cheering) .bubble { opacity: 1; scale: 1; translate: -50% 0; animation: float 0.9s ease-in-out infinite; }
+  @media (max-width: 900px) { .bubble { font-size: 0.75rem; padding: 0.25rem 0.5rem; bottom: calc(100% - 0.6rem); } }
 
   /* En pantallas estrechas se hace pequeño para no tapar el texto. */
   @media (max-width: 900px) { .explorer { width: 4rem; height: 5.9rem; } }

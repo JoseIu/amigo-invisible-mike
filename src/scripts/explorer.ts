@@ -13,7 +13,27 @@ if (explorer) {
   const MARGIN = 4;
   const IDLE_BEFORE_STROLL = 3500;
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
-  const input = { x: 0, y: 0, hasPointer: false, vx: 0, vy: 0 };
+  const input = { x: 0, y: 0, hasPointer: false, vx: 0, vy: 0, clap: false };
+
+  // El último cofre: el aventurero se acerca a animar y aplaude cuando suena la canción.
+  const chest = document.querySelector<HTMLElement>('[aria-controls="chest-final"]');
+  const stage = document.querySelector<HTMLElement>("#chest-final canvas");
+  let party = false;
+  let cheering = false;
+
+  /** Junto a qué hay que ponerse: la pista de baile si está sonando, o el cofre. */
+  const cheerSpot = () => {
+    for (const element of party ? [stage, chest] : [chest]) {
+      const box = element?.getBoundingClientRect();
+      if (!box?.height) continue;
+      const centre = box.top + box.height / 2;
+      if (centre < TOP || centre > innerHeight) continue;
+      // Con el baile se aparta más, para dejar sitio al bailarín.
+      const overlap = element === stage ? -explorer.offsetWidth * 0.6 : -8;
+      return { x: box.left - explorer.offsetWidth + overlap, y: box.bottom - explorer.offsetHeight };
+    }
+    return undefined;
+  };
 
   const position = { x: innerWidth, y: TOP };
   const target = { x: innerWidth, y: TOP };
@@ -30,6 +50,9 @@ if (explorer) {
   /** Punto del recorrido que corresponde al scroll actual. */
   const route = () => {
     const { maxX, maxY } = bounds();
+    const spot = cheerSpot();
+    cheering = Boolean(spot);
+    if (spot) return { x: clamp(spot.x, MARGIN, maxX), y: clamp(spot.y, TOP, maxY) };
     if (calm.matches || narrow.matches) {
       // Sin sitio a los lados (o sin animaciones): siempre a la derecha.
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -61,7 +84,10 @@ if (explorer) {
     const delta = Math.min((now - previous) / 1000, 0.05);
     previous = now;
 
-    if (!calm.matches && !narrow.matches && now - lastScroll > IDLE_BEFORE_STROLL && now > nextStroll) {
+    // Con el scroll suave el cofre sigue moviéndose: se vuelve a medir.
+    if (cheering || party) goToRoute();
+
+    if (!cheering && !calm.matches && !narrow.matches && now - lastScroll > IDLE_BEFORE_STROLL && now > nextStroll) {
       if (nextStroll) stroll();
       nextStroll = now + 3000 + Math.random() * 4000;
     }
@@ -82,6 +108,9 @@ if (explorer) {
     position.x = clamp(position.x, MARGIN, maxX);
     position.y = clamp(position.y, TOP, maxY);
     explorer.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
+    const arrived = cheering && Math.hypot(target.x - position.x, target.y - position.y) < 24;
+    explorer.classList.toggle("is-cheering", arrived);
+    input.clap = party && arrived;
     requestAnimationFrame(step);
   };
 
@@ -103,6 +132,10 @@ if (explorer) {
     },
     { passive: true },
   );
+  document.addEventListener("party:toggle", (event) => {
+    party = (event as CustomEvent<boolean>).detail;
+    goToRoute();
+  });
   addEventListener("resize", goToRoute, { passive: true });
   // La altura de la página cambia al cargar fuentes e imágenes.
   new ResizeObserver(goToRoute).observe(document.body);

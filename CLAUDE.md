@@ -32,7 +32,7 @@ Astro 7, TypeScript 6 (no subir a 7 sin comprobar que `@astrojs/check` lo admite
 | Orden de las escenas | `src/pages/index.astro` |
 | Escenas (hero, mapa, Hyrule, inventario, recuerdos, cierre) | `src/components/sections/` |
 | Parallax, scroll suave y apariciones | `src/scripts/parallax.ts` |
-| Aventurero 3D original (Three.js) que pasea por el viewport (recorrido en `explorer.ts`) | `src/components/effects/Explorer.astro` + `src/scripts/explorer.ts` + `explorer-model.ts` |
+| Aventurero 3D original (Three.js) que pasea por el viewport (recorrido en `explorer.ts`; en el último cofre dice "¡Dale, dale!" y aplaude) | `src/components/effects/Explorer.astro` + `src/scripts/explorer.ts` + `explorer-model.ts` |
 | Cursor de espada | `src/scripts/cursor.ts` + `src/components/cursor/SwordCursor.astro` |
 | Diálogos, cofres, rupias, sonido, inclinación | `src/scripts/interactions.ts` |
 | Colores, tipografías, espaciado | `src/styles/tokens.css` |

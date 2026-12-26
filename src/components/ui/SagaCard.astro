@@ -1,0 +1,104 @@
+---
+/**
+ * Tarjeta de la saga con efecto 3D por capas: se inclina con el ratón, la figura
+ * sobresale del marco y el hada la rodea. Imagen aportada por el usuario.
+ */
+import { site } from "../../data/site";
+
+const { title, text, question, choices } = site.sagaCard;
+const fireflies = [
+  { x: 8, y: 20, z: 70, d: 0 },
+  { x: 86, y: 14, z: 20, d: -1.4 },
+  { x: 16, y: 72, z: 15, d: -2.1 },
+  { x: 78, y: 62, z: 90, d: -0.7 },
+  { x: 92, y: 42, z: 55, d: -2.8 },
+  { x: 30, y: 8, z: 35, d: -3.5 },
+];
+---
+
+<article class="saga parchment" data-tilt data-saga>
+  <div class="art">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="figure">
+      <img src="/images/zelda-princesa.webp" alt="La princesa Zelda, con su túnica azul" width="560" height="641" loading="lazy" decoding="async" />
+      <span class="shine" aria-hidden="true"></span>
+    </div>
+    <span class="orbit" aria-hidden="true"><span class="fairy"></span></span>
+    {fireflies.map((f) => (
+      <span class="firefly" aria-hidden="true" style={`left:${f.x}%;top:${f.y}%;--z:${f.z}px;animation-delay:${f.d}s`} />
+    ))}
+  </div>
+
+  <span class="tag">The Legend of Zelda</span>
+  <h3>{title}</h3>
+  <p class="text" data-saga-text aria-live="polite">{text}</p>
+
+  <div role="group" aria-labelledby="saga-question">
+    <p id="saga-question" class="question">{question}</p>
+    <div class="choices">
+      {choices.map((choice) => (
+        <button type="button" data-saga-choice data-reply={choice.reply} aria-pressed="false">{choice.label}</button>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  /* preserve-3d: sin filtros ni overflow oculto aquí, o las capas se aplanan. */
+  .saga { width: min(24rem, 100%); padding: 1.2rem; transform-style: preserve-3d; }
+  .art {
+    position: relative; height: 15rem; margin-bottom: 1rem; transform-style: preserve-3d;
+    border-radius: 10px; border: 2px solid var(--gold);
+    background: radial-gradient(circle at 50% 40%, #2f6b7a, #10263a 75%);
+  }
+  .aura {
+    position: absolute; inset: 12% 18%; border-radius: 50%; transform: translateZ(12px);
+    background: radial-gradient(closest-side, rgb(247 223 149 / 0.55), transparent);
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  .figure {
+    position: absolute; bottom: 0; left: 50%; height: 18rem; aspect-ratio: 560 / 641;
+    transform: translate3d(-50%, 0, 45px);
+  }
+  .figure img { width: 100%; height: 100%; object-fit: contain; animation: breathe 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+  /* Destello que recorre solo la silueta. */
+  .shine {
+    position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: url("/images/zelda-princesa.webp") center / contain no-repeat;
+    mask: url("/images/zelda-princesa.webp") center / contain no-repeat;
+    background: linear-gradient(115deg, transparent 42%, rgb(255 250 220 / 0.55) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat;
+    animation: sweep 5s ease-in-out infinite;
+  }
+  .orbit { position: absolute; left: 50%; top: 45%; transform-style: preserve-3d; animation: orbit 6s linear infinite; }
+  .fairy {
+    display: block; width: 10px; height: 10px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 10px 5px #8fd8ff, 0 0 26px 10px rgb(143 216 255 / 0.5);
+  }
+  .firefly {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-soft);
+    box-shadow: 0 0 8px 3px var(--gold); transform: translateZ(var(--z));
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+
+  h3 { font-size: var(--step-1); margin-block: 0.6rem 0.4rem; }
+  .text { line-height: 1.45; }
+  .question { margin-block: 0.9rem 0.5rem; font-weight: 700; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  button {
+    min-height: 2.75rem; padding: 0.3rem 0.5rem; border: 2px solid var(--forest); border-radius: 8px;
+    background: transparent; font-size: 0.85rem; font-weight: 700; line-height: 1.2;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  button:hover, button[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
+
+  @keyframes breathe { 50% { transform: scale(1.025) translateY(-3px); } }
+  @keyframes sweep { 0%, 40% { background-position: 150% 0; } 80%, 100% { background-position: -50% 0; } }
+  /* El hada pasa por detrás (z bajo) y por delante (z alto) de la figura. */
+  @keyframes orbit {
+    0% { transform: translate3d(-7rem, 0, 50px); }
+    25% { transform: translate3d(0, 1.2rem, 85px); }
+    50% { transform: translate3d(7rem, -0.5rem, 50px); }
+    75% { transform: translate3d(0, -3rem, 15px); }
+    100% { transform: translate3d(-7rem, 0, 50px); }
+  }
+</style>

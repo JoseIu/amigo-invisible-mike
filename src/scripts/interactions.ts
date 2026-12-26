@@ -104,6 +104,18 @@ document.querySelectorAll("[data-discover]").forEach((card) => {
   });
 });
 
+// ── Tarjeta de la saga: elegir juego favorito ──
+const sagaText = document.querySelector("[data-saga-text]");
+const choices = document.querySelectorAll<HTMLButtonElement>("[data-saga-choice]");
+choices.forEach((button) => {
+  button.addEventListener("click", () => {
+    choices.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    if (sagaText) sagaText.textContent = button.dataset.reply!;
+    burst(button);
+    chime([659, 784, 1047]);
+  });
+});
+
 // ── Cofres ──
 document.querySelectorAll<HTMLButtonElement>("[data-chest]").forEach((button) => {
   button.addEventListener("click", () => {

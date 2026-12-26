@@ -36,7 +36,7 @@ const routes = [curve(outer), curve(["juegos", "hyrule", "aficiones"]), curve(["
   </div>
 
   <div class="wrap">
-    <SectionHeading id="map-title" eyebrow="Primera parada" title="El mapa de sus gustos" text="Cada isla guarda una parte de su mundo. Pulsa una para explorarla." />
+    <SectionHeading id="map-title" eyebrow="Primera parada" title="El mapa de sus gustos" text="Cada isla guarda una parte de tu mundo. Pulsa una para explorarla. Las que están por descubrir son cosas que aún no conozco de ti, pero con el tiempo espero conocerlas." />
 
     <div class="map parchment" data-reveal>
       <svg class="routes" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
@@ -111,7 +111,9 @@ const routes = [curve(outer), curve(["juegos", "hyrule", "aficiones"]), curve(["
   .zone:hover .isle, .zone:focus-visible .isle { scale: 1.12; }
   .zone:hover .land, .zone:focus-visible .land { filter: drop-shadow(0 0 14px var(--zone)); }
   .main .land { animation: glow 3.5s ease-in-out infinite; }
-  .locked .land { filter: saturate(0.45); }
+  /* Lo que falta por descubrir, en gris (el filtro va en .isle para que el hover no lo quite). */
+  .locked .isle { filter: grayscale(1); opacity: 0.7; }
+  .locked .name, .locked .category, .locked .status { color: #5f5b52; }
   .name { font-family: var(--font-title); font-weight: 700; font-size: 0.95rem; margin-top: 0.3rem; }
   .category { font-size: 0.8rem; }
   .status { font-size: 0.72rem; font-weight: 700; font-style: italic; color: #6d4a1a; }

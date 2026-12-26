@@ -1,29 +1,48 @@
 ---
 import { relics } from "../../data/interests";
-import { site } from "../../data/site";
-import ParallaxScene from "../effects/ParallaxScene.astro";
 import FloatingParticles from "../effects/FloatingParticles.astro";
+import ParallaxScene from "../effects/ParallaxScene.astro";
+import HiddenRupee from "../ui/HiddenRupee.astro";
+import SagaCard from "../ui/SagaCard.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import TreasureChest from "../ui/TreasureChest.astro";
-import HiddenRupee from "../ui/HiddenRupee.astro";
 ---
 
 <ParallaxScene id="hyrule" labelledby="hyrule-title" class="hyrule">
   <div class="layer" aria-hidden="true">
     <div class="layer" data-speed="-0.25">
-      <svg class="castle" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 520V360l180-120 150 110 180-170 160 180 150-60 170 90 200-190 250 220V900H0z" fill="#5b7894" />
+      <svg
+        class="castle"
+        viewBox="0 0 1440 520"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <path
+          d="M0 520V360l180-120 150 110 180-170 160 180 150-60 170 90 200-190 250 220V900H0z"
+          fill="#5b7894"
+        />
         <g fill="#3f5674">
           <path d="M960 330v-90h18v-50l22-44 22 44v30h22v-80l30-60 30 60v80h22v-30l22-44 22 44v50h18v90z" />
           <path d="M930 330h300l120 570H810z" />
         </g>
-        <g fill="#ffe08a"><path d="M996 214h8v16h-8zM1070 170h9v20h-9zM1140 214h8v16h-8zM1040 270h10v20h-10zM1100 270h10v20h-10z" /></g>
+        <g fill="#ffe08a">
+          <path d="M996 214h8v16h-8zM1070 170h9v20h-9zM1140 214h8v16h-8zM1040 270h10v20h-10zM1100 270h10v20h-10z" />
+        </g>
       </svg>
     </div>
     <div class="layer" data-speed="0.15">
-      <svg class="meadow" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 360V160c220-100 420 40 640 20s420-140 800-20V1800H0z" fill="#3d7d4f" />
-        <path d="M0 360V250c260-60 500 70 760 40s460-90 680-20V1800H0z" fill="#24573d" />
+      <svg
+        class="meadow"
+        viewBox="0 0 1440 360"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <path
+          d="M0 360V160c220-100 420 40 640 20s420-140 800-20V1800H0z"
+          fill="#3d7d4f"
+        />
+        <path
+          d="M0 360V250c260-60 500 70 760 40s460-90 680-20V1800H0z"
+          fill="#24573d"
+        />
         <g fill="#8d9a8c">
           <path d="M90 270v-110h24v18h14v-30h26v122zM200 272v-60l26-8v68zM1270 280v-130q35-40 70 0v130h-20v-118q-15-18-30 0v118z" />
         </g>
@@ -33,95 +52,242 @@ import HiddenRupee from "../ui/HiddenRupee.astro";
   <FloatingParticles count={22} seed={11} />
 
   <div class="wrap">
-    <SectionHeading id="hyrule-title" eyebrow="El corazón del mapa" title="El reino de Hyrule" text="Praderas, ruinas, mazmorras y un castillo en el horizonte. Aquí empiezan las leyendas." />
+    <SectionHeading
+      id="hyrule-title"
+      eyebrow="El corazón del mapa"
+      title="El reino de Hyrule"
+      text="Praderas, ruinas, mazmorras y un castillo en el horizonte. Aquí empiezan las leyendas."
+    />
 
     <div class="stage">
       <div class="side" data-reveal>
-        <article class="saga parchment" data-tilt data-discover tabindex="0">
-          <span class="tag">The Legend of Zelda</span>
-          <h3>{site.sagaCard.title}</h3>
-          <p>{site.sagaCard.text}</p>
-        </article>
+        <SagaCard />
       </div>
 
       <div class="relic-sword" data-speed="0.12">
         <div class="float" style="--float-time:7s">
           <!-- Espada y emblema originales -->
-          <svg viewBox="0 0 240 420" role="img" aria-label="Espada legendaria clavada en una piedra, iluminada por tres luces">
+          <svg
+            viewBox="0 0 240 420"
+            role="img"
+            aria-label="Espada legendaria clavada en una piedra, iluminada por tres luces"
+          >
             <defs>
-              <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#9fb8c9" /><stop offset="0.5" stop-color="#fbfeff" /><stop offset="1" stop-color="#7f98ae" /></linearGradient>
-              <radialGradient id="halo"><stop offset="0" stop-color="#fff6c4" stop-opacity="0.95" /><stop offset="1" stop-color="#fff6c4" stop-opacity="0" /></radialGradient>
+              <linearGradient id="blade" x1="0" x2="1">
+                <stop offset="0" stop-color="#9fb8c9" />
+                <stop offset="0.5" stop-color="#fbfeff" />
+                <stop offset="1" stop-color="#7f98ae" />
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop offset="0" stop-color="#fff6c4" stop-opacity="0.95" />
+                <stop offset="1" stop-color="#fff6c4" stop-opacity="0" />
+              </radialGradient>
             </defs>
             <circle cx="120" cy="150" r="120" fill="url(#halo)" />
-            <path d="M104 128h32v208l-16 30-16-30z" fill="url(#blade)" stroke="#4d6478" stroke-width="2" />
+            <path
+              d="M104 128h32v208l-16 30-16-30z"
+              fill="url(#blade)"
+              stroke="#4d6478"
+              stroke-width="2"
+            />
             <path d="M120 140v190" stroke="#6f8aa3" stroke-width="3" />
-            <path d="M42 100q26 34 62 14h32q36 20 62-14-4 46-56 42h-44q-52 4-56-42z" fill="#3b5ba5" stroke="#f2c94c" stroke-width="4" />
+            <path
+              d="M42 100q26 34 62 14h32q36 20 62-14-4 46-56 42h-44q-52 4-56-42z"
+              fill="#3b5ba5"
+              stroke="#f2c94c"
+              stroke-width="4"
+            />
             <path d="M108 52h24v62h-24z" fill="#2c3f73" />
-            <path d="M108 62l24 12M108 78l24 12M108 94l24 12" stroke="#f2c94c" stroke-width="3" />
-            <circle cx="120" cy="40" r="15" fill="#f2c94c" stroke="#8a6a22" stroke-width="3" />
-            <path d="M120 114l13 14-13 16-13-16z" fill="#4fd08a" stroke="#f2c94c" stroke-width="3" />
-            <path d="M22 410q6-78 58-86h80q52 10 58 86z" fill="#6d7a72" stroke="#35423c" stroke-width="4" />
-            <path d="M62 344q20-16 44-12M150 334q28 6 38 30" stroke="#8fbf6f" stroke-width="9" fill="none" stroke-linecap="round" />
+            <path
+              d="M108 62l24 12M108 78l24 12M108 94l24 12"
+              stroke="#f2c94c"
+              stroke-width="3"
+            />
+            <circle
+              cx="120"
+              cy="40"
+              r="15"
+              fill="#f2c94c"
+              stroke="#8a6a22"
+              stroke-width="3"
+            />
+            <path
+              d="M120 114l13 14-13 16-13-16z"
+              fill="#4fd08a"
+              stroke="#f2c94c"
+              stroke-width="3"
+            />
+            <path
+              d="M22 410q6-78 58-86h80q52 10 58 86z"
+              fill="#6d7a72"
+              stroke="#35423c"
+              stroke-width="4"
+            />
+            <path
+              d="M62 344q20-16 44-12M150 334q28 6 38 30"
+              stroke="#8fbf6f"
+              stroke-width="9"
+              fill="none"
+              stroke-linecap="round"
+            />
           </svg>
         </div>
         <svg class="sigil" viewBox="-50 -50 100 100" aria-hidden="true">
           {[0, 120, 240].map((angle) => (
-            <path d="M0-44C14-28 16-14 0-6-16-14-14-28 0-44z" fill="#ffe08a" transform={`rotate(${angle})`} />
+            <path
+              d="M0-44C14-28 16-14 0-6-16-14-14-28 0-44z"
+              fill="#ffe08a"
+              transform={`rotate(${angle})`}
+            />
           ))}
           <circle r="5" fill="#fff8d8" />
         </svg>
       </div>
 
       <div class="side" data-reveal>
-        <TreasureChest id="chest-hyrule" label="Abrir el cofre" message="¡Has encontrado el valor para seguir explorando! Toda gran aventura empieza abriendo un cofre." />
+        <TreasureChest
+          id="chest-hyrule"
+          label="Abrir el cofre"
+          message="¡Has encontrado el valor para seguir explorando! Toda gran aventura empieza abriendo un cofre."
+        />
       </div>
     </div>
 
-    <h3 class="inventory-title" data-reveal>Objetos del viaje</h3>
+    <h3 class="inventory-title" data-reveal>
+      Objetos del viaje
+    </h3>
     <ul class="relics">
       {relics.map((relic) => (
         <li data-reveal>
           <article class="relic" data-tilt data-discover tabindex="0">
-            <img src={relic.image} alt={relic.alt} width="400" height="300" loading="lazy" decoding="async" />
+            <img
+              src={relic.image}
+              alt={relic.alt}
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
             <h4>{relic.title}</h4>
             <p>{relic.description}</p>
           </article>
         </li>
       ))}
     </ul>
-    <p class="disclaimer">Proyecto personal de fan, sin relación oficial con Nintendo.</p>
   </div>
 
   <HiddenRupee style="right:3%;bottom:4%" color="#d7414e" />
 </ParallaxScene>
 
 <style>
-  :global(.hyrule) { padding-block: var(--space-section); background: linear-gradient(180deg, #10263a 0, #2b5a86 22%, #8fb8bd 48%, #e8c988 66%, #24573d 67%, #183d33); }
-  .castle { top: 8%; height: 45%; overflow: visible; }
-  .meadow { top: 38%; height: 34%; overflow: visible; }
-  .wrap { position: relative; }
-  .stage { display: grid; gap: 2rem; align-items: center; justify-items: center; }
-  .relic-sword { position: relative; width: min(18rem, 70%); order: -1; margin-top: 3.5rem; }
-  .relic-sword > div > svg { width: 100%; height: auto; }
-  .sigil { position: absolute; top: -12%; left: 50%; translate: -50% 0; width: 34%; animation: glow 3s ease-in-out infinite; }
-  .saga { max-width: 26rem; padding: 1.6rem; }
-  .saga h3 { font-size: var(--step-1); margin-block: 0.6rem; }
-
-  .inventory-title { margin: 4rem 0 1.5rem; text-align: center; font-size: var(--step-1); color: var(--gold-soft); }
-  .relics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.2rem; }
-  .relic {
-    height: 100%; padding: 10px; text-align: center;
-    border: 2px solid var(--gold); border-radius: var(--radius);
-    background: rgb(11 23 48 / 0.92); box-shadow: inset 0 0 0 4px rgb(242 201 76 / 0.15), var(--shadow);
+  :global(.hyrule) {
+    padding-block: var(--space-section);
+    background: linear-gradient(
+      180deg,
+      #10263a 0,
+      #2b5a86 22%,
+      #8fb8bd 48%,
+      #e8c988 66%,
+      #24573d 67%,
+      #183d33
+    );
   }
-  .relic:hover, .relic:focus-visible { box-shadow: inset 0 0 0 4px rgb(242 201 76 / 0.35), 0 0 30px rgb(242 201 76 / 0.6); }
-  .relic img { width: 100%; height: auto; border-radius: 8px; }
-  h4 { margin: 0.7rem 0 0.3rem; font-family: var(--font-title); color: var(--gold); }
-  .relic p { font-size: 0.92rem; line-height: 1.45; }
-  .disclaimer { margin-top: 2rem; text-align: center; font-size: 0.8rem; }
+  .castle {
+    top: 8%;
+    height: 45%;
+    overflow: visible;
+  }
+  .meadow {
+    top: 38%;
+    height: 34%;
+    overflow: visible;
+  }
+  .wrap {
+    position: relative;
+  }
+  .stage {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+  }
+  .relic-sword {
+    position: relative;
+    width: min(18rem, 70%);
+    order: -1;
+    margin-top: 3.5rem;
+  }
+  .relic-sword > div > svg {
+    width: 100%;
+    height: auto;
+  }
+  .sigil {
+    position: absolute;
+    top: -12%;
+    left: 50%;
+    translate: -50% 0;
+    width: 34%;
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .inventory-title {
+    margin: 4rem 0 1.5rem;
+    text-align: center;
+    font-size: var(--step-1);
+    color: var(--gold-soft);
+  }
+  .relics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 1.2rem;
+  }
+  .relic {
+    height: 100%;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    background: rgb(11 23 48 / 0.92);
+    box-shadow:
+      inset 0 0 0 4px rgb(242 201 76 / 0.15),
+      var(--shadow);
+  }
+  .relic:hover,
+  .relic:focus-visible {
+    box-shadow:
+      inset 0 0 0 4px rgb(242 201 76 / 0.35),
+      0 0 30px rgb(242 201 76 / 0.6);
+  }
+  .relic img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  h4 {
+    margin: 0.7rem 0 0.3rem;
+    font-family: var(--font-title);
+    color: var(--gold);
+  }
+  .relic p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .disclaimer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+  }
 
   @media (min-width: 900px) {
-    .stage { grid-template-columns: 1fr auto 1fr; }
-    .relic-sword { order: 0; width: 19rem; }
+    .stage {
+      grid-template-columns: 1.25fr auto 1fr;
+    }
+    .relic-sword {
+      order: 0;
+      width: 19rem;
+    }
   }
 </style>

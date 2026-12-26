@@ -52,4 +52,13 @@ export const memories: Memory[] = [
     tilt: 6,
     focus: "50% 0%",
   },
+  {
+    id: "m5",
+    title: "Nicol",
+    text: "Skill issue 🎮",
+    image: "/images/nicol.webp",
+    alt: "Nicol frente a la cámara, con gafas",
+    tilt: -4,
+    focus: "65% 50%",
+  },
 ];

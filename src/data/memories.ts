@@ -45,12 +45,12 @@ export const memories: Memory[] = [
   },
   {
     id: "m4",
-    title: "[Foto 4]",
-    text: "[PERSONALIZAR] Ese viaje o esa tarde.",
-    image: "/images/foto-ejemplo.svg",
-    alt: "Hueco para una fotografía",
+    title: "Kiya",
+    text: "Ya aprenderé a amarte\nDe actor de doblaje a payaso\nMi sexy chambelán",
+    image: "/images/kiya.webp",
+    alt: "Kiya haciéndose una foto frente al espejo, con capucha de pelo",
     tilt: 6,
-    placeholder: true,
+    focus: "50% 0%",
   },
   {
     id: "m5",

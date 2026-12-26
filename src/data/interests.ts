@@ -30,6 +30,8 @@ export interface Interest {
   size: CardSize;
   zone: string;
   featured?: boolean;
+  /** Audio que suena al pasar por encima (con el sonido activado) o al pulsar. */
+  sound?: string;
   /** Marca el contenido de ejemplo que hay que sustituir. */
   placeholder?: boolean;
 }
@@ -59,16 +61,10 @@ export const interests: Interest[] = [
     zone: "hyrule",
     featured: true,
   },
-  { id: "vegana", title: "Comida vegana", category: "Comida y bebida", description: "La recompensa perfecta tras cada mazmorra.", image: "/images/comida-vegana.svg", alt: "Cuenco de verduras de colores", size: "medium", zone: "comida" },
+  { id: "sacaleches", title: "El saca leches 3mil", category: "Bromas internas", description: "Quien lo sabe, lo sabe.", image: "/images/saca-leches-3mil.svg", alt: "Artefacto legendario inventado con el número 3000", size: "tall", zone: "bromas", sound: "/audio/SacaLeches_3000.mp3" },
+  { id: "calamardo", title: "Calamardo wapo", category: "Bromas internas", description: "Belleza certificada. No se admiten reclamaciones.", image: "/images/calamardo-wapo.jpeg", alt: "Calamardo en su versión guapa", size: "tall", zone: "bromas", sound: "/audio/es-hermoso.mp3" },
+  { id: "vegana", title: "Comida vegana", category: "Comida y bebida", description: "La recompensa perfecta tras cada mazmorra.", image: "/images/comida-vegana.svg", alt: "Cuenco de verduras de colores", size: "wide", zone: "comida" },
   { id: "marina", title: "Marina and the Diamonds", category: "Música", description: "La banda sonora de la aventura.", image: "/images/marina.svg", alt: "Diamantes brillantes y notas musicales", size: "wide", zone: "musica" },
-  { id: "sacaleches", title: "El saca leches 3mil", category: "Bromas internas", description: "Quien lo sabe, lo sabe.", image: "/images/saca-leches-3mil.svg", alt: "Artefacto legendario inventado con el número 3000", size: "small", zone: "bromas" },
-  { id: "calamardo", title: "Calamardo wapo", category: "Bromas internas", description: "Belleza certificada. No se admiten reclamaciones.", image: "/images/calamardo-wapo.jpeg", alt: "Calamardo en su versión guapa", size: "tall", zone: "bromas" },
-  // ── Ejemplos: sustitúyelos o bórralos cuando conozcas más gustos ──
-  { id: "ej-juego", title: "Otro videojuego", category: "Videojuegos", description: "Añade aquí otra de sus partidas favoritas.", image: "/images/misterio-bosque.svg", alt: "", size: "tall", zone: "juegos", placeholder: true },
-  { id: "ej-serie", title: "Una serie", category: "Anime y series", description: "¿Cuál recomienda a todo el mundo?", image: "/images/misterio-cielo.svg", alt: "", size: "wide", zone: "series", placeholder: true },
-  { id: "ej-peli", title: "Una película", category: "Películas", description: "Esa que se sabe de memoria.", image: "/images/misterio-noche.svg", alt: "", size: "small", zone: "pelis", placeholder: true },
-  { id: "ej-aficion", title: "Una afición", category: "Aficiones", description: "Lo que hace cuando nadie mira el reloj.", image: "/images/misterio-bosque.svg", alt: "", size: "wide", zone: "aficiones", placeholder: true },
-  { id: "ej-lugar", title: "Un lugar", category: "Lugares especiales", description: "Ese rincón con historia propia.", image: "/images/misterio-cielo.svg", alt: "", size: "medium", zone: "lugares", placeholder: true },
 ];
 
 /** Objetos del inventario de la sección Hyrule (referencias generales a la aventura). */

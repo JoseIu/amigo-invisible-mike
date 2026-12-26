@@ -40,8 +40,8 @@ const ramp = new DataTexture(new Uint8Array([110, 190, 255]), 3, 1, RedFormat);
 ramp.minFilter = ramp.magFilter = NearestFilter;
 ramp.needsUpdate = true;
 
-const toon = (color: number) => new MeshToonMaterial({ color, gradientMap: ramp });
-const glow = (color: number, opacity = 1) =>
+export const toon = (color: number) => new MeshToonMaterial({ color, gradientMap: ramp });
+export const glow = (color: number, opacity = 1) =>
   new MeshBasicMaterial({ color, transparent: opacity < 1, opacity, blending: AdditiveBlending, depthWrite: false, side: DoubleSide });
 
 const colors = {
@@ -56,14 +56,14 @@ const colors = {
   eye: toon(0x241a12),
 };
 
-function part(parent: Object3D, geometry: BufferGeometry, material: Material, x = 0, y = 0, z = 0) {
+export function part(parent: Object3D, geometry: BufferGeometry, material: Material, x = 0, y = 0, z = 0) {
   const mesh = new Mesh(geometry, material);
   mesh.position.set(x, y, z);
   parent.add(mesh);
   return mesh;
 }
 
-function pivot(parent: Object3D, x: number, y: number, z = 0) {
+export function pivot(parent: Object3D, x: number, y: number, z = 0) {
   const group = new Group();
   group.position.set(x, y, z);
   parent.add(group);

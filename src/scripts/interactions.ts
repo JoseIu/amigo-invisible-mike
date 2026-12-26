@@ -28,7 +28,41 @@ soundToggle?.addEventListener("click", () => {
   void audio.resume();
   soundToggle.setAttribute("aria-pressed", String(soundOn));
   soundToggle.querySelector("[data-sound-label]")!.textContent = soundOn ? "sí" : "no";
+  if (!soundOn) stopClip();
   chime([523, 784]);
+});
+
+// ── Audios de las tarjetas ──
+let clip: HTMLAudioElement | undefined;
+
+function stopClip() {
+  clip?.pause();
+  clip = undefined;
+}
+
+function playClip(src: string) {
+  // Si ya está sonando ese mismo, no lo reinicia.
+  if (clip && !clip.paused && clip.getAttribute("src") === src) return;
+  stopClip();
+  clip = new Audio(src);
+  // El navegador puede bloquearlo si aún no se ha hecho ningún clic.
+  clip.play().catch(() => {});
+}
+
+document.querySelectorAll<HTMLElement>("[data-audio]").forEach((card) => {
+  const src = card.dataset.audio!;
+  // Al pasar el ratón solo suena con el sonido activado; al pulsar, siempre.
+  card.addEventListener("pointerenter", (event) => {
+    if (soundOn && event.pointerType === "mouse") playClip(src);
+  });
+  card.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") stopClip();
+  });
+  card.addEventListener("click", () => playClip(src));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") playClip(src);
+  });
+  card.addEventListener("blur", stopClip);
 });
 
 // ── Destellos al descubrir algo ──
@@ -58,10 +92,11 @@ function burst(target: Element) {
 const discovered = new WeakSet<Element>();
 document.querySelectorAll("[data-discover]").forEach((card) => {
   const discover = () => {
+    const hasAudio = card.hasAttribute("data-audio");
     if (discovered.has(card)) return;
     discovered.add(card);
     burst(card);
-    chime([880, 1175]);
+    if (!hasAudio) chime([880, 1175]);
   };
   card.addEventListener("click", discover);
   card.addEventListener("keydown", (event) => {
@@ -74,10 +109,13 @@ document.querySelectorAll<HTMLButtonElement>("[data-chest]").forEach((button) =>
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(open));
-    document.getElementById(button.getAttribute("aria-controls")!)!.hidden = !open;
+    const content = document.getElementById(button.getAttribute("aria-controls")!)!;
+    content.hidden = !open;
+    content.dispatchEvent(new CustomEvent("chest:toggle", { detail: open }));
+    if (open) stopClip();
     if (open) {
       burst(button);
-      chime([523, 659, 784, 1047]);
+      if (!content.hasAttribute("data-party")) chime([523, 659, 784, 1047]);
     }
   });
 });

@@ -4,11 +4,11 @@ interface Props {
   interest: Interest;
 }
 const { interest } = Astro.props;
-const { title, category, description, image, alt, size, placeholder, featured } = interest;
+const { title, category, description, image, alt, size, placeholder, featured, sound } = interest;
 ---
 
 <li class:list={["slot", `slot--${size}`]} data-reveal>
-  <article class:list={["card", "parchment", { "card--featured": featured, "card--example": placeholder }]} data-tilt data-discover tabindex="0">
+  <article class:list={["card", "parchment", { "card--featured": featured, "card--example": placeholder }]} data-tilt data-discover data-audio={sound} tabindex="0">
     <img src={image} alt={alt} width="400" height="300" loading="lazy" decoding="async" />
     <div class="body">
       <p class="tags">
@@ -17,6 +17,7 @@ const { title, category, description, image, alt, size, placeholder, featured } 
       </p>
       <h3>{title}</h3>
       <p>{description}</p>
+      {sound && <p class="listen">♪ Pulsa para oírlo</p>}
     </div>
   </article>
 </li>
@@ -25,7 +26,7 @@ const { title, category, description, image, alt, size, placeholder, featured } 
   .slot { grid-column: span 4; grid-row: span 2; min-width: 0; }
   .slot--large { grid-column: span 6; grid-row: span 3; }
   .slot--tall { grid-column: span 3; grid-row: span 3; }
-  .slot--wide { grid-column: span 5; grid-row: span 2; }
+  .slot--wide { grid-column: span 6; grid-row: span 2; }
   .slot--small { grid-column: span 3; grid-row: span 2; }
   .slot:nth-child(3n) { rotate: 1.4deg; }
   .slot:nth-child(3n + 1) { rotate: -1.1deg; }
@@ -44,6 +45,7 @@ const { title, category, description, image, alt, size, placeholder, featured } 
   .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
   h3 { font-size: var(--step-1); margin-block: 0.3rem 0.1rem; }
   .body p { line-height: 1.4; font-size: 0.95rem; }
+  .body .listen { margin-top: 0.3rem; font-size: 0.8rem; font-weight: 700; color: var(--forest); }
   .card--example h3 { opacity: 0.85; }
 
   @media (max-width: 900px) {

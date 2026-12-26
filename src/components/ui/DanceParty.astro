@@ -1,0 +1,20 @@
+---
+/** Sorpresa del último cofre: música y un bailarín 3D. */
+---
+
+<div class="party">
+  <canvas role="img" aria-label="Un muñeco bailando reguetón"></canvas>
+  <p>♪ ¡A perrear hasta el final de la aventura! ♪</p>
+  <p class="hint">Cierra el cofre para parar la música.</p>
+</div>
+
+<script>
+  import "../../scripts/party";
+</script>
+
+<style>
+  .party { display: grid; justify-items: center; text-align: center; animation: pop-in 0.5s backwards; }
+  canvas { display: block; width: min(20rem, 80vw); aspect-ratio: 5 / 6; }
+  p { font-family: var(--font-title); font-weight: 700; color: var(--gold-soft); }
+  .hint { font-family: var(--font-body); font-weight: 400; font-size: 0.85rem; color: var(--cream); }
+</style>

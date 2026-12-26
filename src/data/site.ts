@@ -15,6 +15,4 @@ export const site = {
   finalTitle: "Fin de la aventura… por ahora",
   finalMessage:
     "Aunque nos conocemos desde hace poco, quiero que sepas que me pareces una persona increíble. Gracias por todas esas risas, por las bromas y por esos pequeños momentos que hacen que conocerte esté siendo tan bonito. ❤️",
-  chestMessage:
-    "[PERSONALIZAR] Un secreto, una promesa o una broma que solo vosotros entendáis.",
 };

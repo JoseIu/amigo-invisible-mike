@@ -2,7 +2,8 @@
 interface Props {
   id: string;
   label: string;
-  message: string;
+  /** Sin mensaje, el contenido del cofre es lo que se ponga dentro. */
+  message?: string;
 }
 const { id, label, message } = Astro.props;
 ---
@@ -23,7 +24,11 @@ const { id, label, message } = Astro.props;
     <span class="label">{label}</span>
   </button>
   <div aria-live="polite">
-    <p id={id} class="message parchment" hidden>{message}</p>
+    {message ? (
+      <p id={id} class="message parchment" hidden>{message}</p>
+    ) : (
+      <div id={id} data-party hidden><slot /></div>
+    )}
   </div>
 </div>
 

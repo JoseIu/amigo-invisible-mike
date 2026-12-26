@@ -3,6 +3,7 @@ import { site } from "../../data/site";
 import ParallaxScene from "../effects/ParallaxScene.astro";
 import FloatingParticles from "../effects/FloatingParticles.astro";
 import TreasureChest from "../ui/TreasureChest.astro";
+import DanceParty from "../ui/DanceParty.astro";
 import HiddenRupee from "../ui/HiddenRupee.astro";
 
 const stars = Array.from({ length: 45 }, (_, i) => ({
@@ -30,7 +31,7 @@ const stars = Array.from({ length: 45 }, (_, i) => ({
   <div class="content wrap">
     <h2 id="final-title" data-reveal>{site.finalTitle}</h2>
     <p class="message" data-reveal>{site.finalMessage}</p>
-    <div data-reveal><TreasureChest id="chest-final" label="Un último tesoro" message={site.chestMessage} /></div>
+    <div data-reveal><TreasureChest id="chest-final" label="Un último tesoro"><DanceParty /></TreasureChest></div>
     <p data-reveal><a class="btn" href="#top">Volver al portal ↑</a></p>
   </div>
 

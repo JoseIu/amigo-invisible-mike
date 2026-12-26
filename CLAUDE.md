@@ -7,7 +7,7 @@ Web-regalo de una sola página para un amigo del usuario: un collage interactivo
 - **No inventar gustos, recuerdos ni datos personales.** Se llama Miguel y prefiere **Mike**. Confirmado: *The Legend of Zelda*, comida vegana, Marina and the Diamonds y las bromas internas "el saca leches 3mil" y "Calamardo wapo" (no inventar su historia; la imagen de Calamardo la aportó el usuario). Lo demás se marca con `placeholder: true` (se ve como "Ejemplo") o con el prefijo `[PERSONALIZAR]`.
 - **Arte original** (excepción pedida por el usuario: las imágenes que aporta él, como Calamardo; el recorte de Link que seguía el scroll está en el commit `5b2cb2e`). Nada de logotipos, personajes, mapas, ilustraciones ni música de Nintendo. El emblema de "tres luces" sustituye a propósito a la Trifuerza. Mantener el aviso de proyecto de fan no oficial.
 - **Astro primero.** No hay React ni ninguna isla; no añadirlo sin una necesidad real.
-- **Sonido apagado por defecto** y la web debe funcionar entera sin él. Los audios (`public/audio/`, aportados por el usuario) suenan al pulsar, o al pasar el ratón solo con el sonido activado. El último cofre reproduce `temperatura.m4a` con un bailarín 3D (`DanceParty.astro` + `dancer-model.ts`).
+- **Sonido activado por defecto** (lo pidió el usuario) y la web debe funcionar entera sin él. Los audios (`public/audio/`, aportados por el usuario) suenan al pulsar, o al pasar el ratón con el sonido activado (el navegador lo bloquea hasta el primer clic). El último cofre reproduce `temperatura.m4a` con un bailarín 3D (`DanceParty.astro` + `dancer-model.ts`).
 - **Guardar en git antes de cada cambio** que pida el usuario.
 
 ## Comandos

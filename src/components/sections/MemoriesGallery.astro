@@ -14,7 +14,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
         <li data-reveal>
           <div data-speed={i % 2 ? "0.08" : "-0.08"}>
             <button type="button" class="photo" style={`--tilt:${memory.tilt}deg`} data-tilt data-photo data-src={memory.image} data-alt={memory.alt} data-title={memory.title} data-text={memory.text} aria-haspopup="dialog">
-              <img src={memory.image} alt={memory.alt} width="400" height="300" loading="lazy" decoding="async" />
+              <img style={memory.focus && `object-position:${memory.focus}`} src={memory.image} alt={memory.alt} width="400" height="300" loading="lazy" decoding="async" />
               <span class="title">{memory.title}</span>
               <span class="text">{memory.text}</span>
               {memory.placeholder && <span class="tag tag--example">Ejemplo</span>}

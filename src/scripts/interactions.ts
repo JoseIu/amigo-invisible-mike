@@ -1,12 +1,15 @@
 /** Diálogos, cofres, rupias, sonido e inclinación de tarjetas. */
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// ── Sonido (apagado por defecto, sintetizado: no usa archivos) ──
+// ── Sonido (activado por defecto; los efectos son sintetizados) ──
 let audio: AudioContext | undefined;
-let soundOn = false;
+let soundOn = true;
 
 function chime(notes: number[]) {
-  if (!soundOn || !audio) return;
+  if (!soundOn) return;
+  // Se crea al primer uso, que siempre llega tras un clic o una tecla.
+  audio ??= new AudioContext();
+  void audio.resume();
   notes.forEach((frequency, i) => {
     const start = audio!.currentTime + i * 0.09;
     const osc = audio!.createOscillator();

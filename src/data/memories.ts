@@ -54,11 +54,11 @@ export const memories: Memory[] = [
   },
   {
     id: "m5",
-    title: "Nicol",
-    text: "Skill issue 🎮",
-    image: "/images/nicol.webp",
-    alt: "Nicol frente a la cámara, con gafas",
+    title: "[Foto 5]",
+    text: "[PERSONALIZAR] La última aventura juntos.",
+    image: "/images/foto-ejemplo.svg",
+    alt: "Hueco para una fotografía",
     tilt: -4,
-    focus: "65% 50%",
+    placeholder: true,
   },
 ];

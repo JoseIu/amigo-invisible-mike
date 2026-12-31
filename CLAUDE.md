@@ -56,7 +56,7 @@ Las seis escenas, el parallax, el cursor y las interacciones están hechos. Comp
 
 **Pendiente**
 
-1. Galería completa con cuatro fotos; no quedan huecos de ejemplo, (la tarjeta de la saga ya está hecha: `SagaCard.astro`, textos en `site.ts`). El nombre y el mensaje final ya están puestos.
+1. Galería con cuatro fotos y un hueco de ejemplo (foto 5) (la tarjeta de la saga ya está hecha: `SagaCard.astro`, textos en `site.ts`). El nombre y el mensaje final ya están puestos.
 2. El inventario tiene solo las cinco tarjetas que pidió el usuario.
 3. Probar en Firefox, Safari y un móvil real; medir rendimiento en un equipo de gama media.
 4. Recorrido completo con teclado y lector de pantalla (solo se han probado las rupias con teclado).
